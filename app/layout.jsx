@@ -2,22 +2,19 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import BottomNav from "@/components/BottomNav";
-import MaintenanceBanner from "@/components/MaintenanceBanner";
-import NotifPopup from "@/components/NotifPopup";
 import { ToastProvider } from "@/components/Toast";
 import { SITE, THEME_STORAGE } from "@/lib/site";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
 
-const TITLE = "Arashi Api's - REST API from Developer";
+const TITLE = "Bayar QRIS · Kadokun";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: TITLE, template: "%s · Arashi Api's" },
+  title: { default: TITLE, template: "%s · Kadokun" },
   description: SITE.description,
-  keywords: ["REST API", "API publik", "API gratis", "downloader API", "QRIS API", "Arashi API", "Kaelyn API", "Kadokun", "developer API Indonesia"],
+  keywords: ["Bayar QRIS", "QRIS GoPay", "QRIS DANA", "QRIS OVO", "QRIS ShopeePay", "Kadokun Payment", "kadokunn.com"],
   authors: [{ name: SITE.creator }],
   alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
@@ -32,16 +29,16 @@ export const metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: SITE.name,
+    siteName: "Kadokun Payment",
     title: TITLE,
-    description: "REST API publik dan premium berkecepatan tinggi dengan respons konsisten untuk developer.",
+    description: "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun. Terkonfirmasi otomatis.",
     url: SITE.url,
     images: [{ url: "/og-image.jpg", width: 1600, height: 899, alt: TITLE }]
   },
   twitter: { 
     card: "summary_large_image", 
     title: TITLE, 
-    description: "REST API publik dan premium berkecepatan tinggi dengan respons konsisten untuk developer.", 
+    description: "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun. Terkonfirmasi otomatis.", 
     images: ["/og-image.jpg"] 
   }
 };
@@ -50,26 +47,20 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "light dark"
+  colorScheme: "dark"
 };
 
-// Terapkan tema sebelum render pertama supaya tidak berkedip.
-const themeScript = `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE)});var d=s?s==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;var r=document.documentElement;if(d)r.classList.add('dark');r.style.colorScheme=d?'dark':'light';var m=document.createElement('meta');m.name='theme-color';m.content=d?'#0c0c0d':'#faf8f5';document.head.appendChild(m);}catch(e){}})();`;
+const themeScript = `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE)});var d=s?s==='dark':true;var r=document.documentElement;if(d)r.classList.add('dark');r.style.colorScheme='dark';var m=document.createElement('meta');m.name='theme-color';m.content='#09090b';document.head.appendChild(m);}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${inter.variable} ${mono.variable} dark`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
         <ToastProvider>
-          <Header />
-          <MaintenanceBanner />
-          <main>{children}</main>
-          <Footer />
-          <BottomNav />
-          <NotifPopup />
+          {children}
         </ToastProvider>
       </body>
     </html>
