@@ -17,6 +17,9 @@ export default function Footer() {
           <div className="footer-contacts">
             <span className="footer-group-title">Kontak &amp; Bantuan</span>
             <div className="footer-contact-links">
+              <a href="/request-feature" className="contact-pill">
+                💡 Request Fitur
+              </a>
               <a href="https://t.me/kaelynapibot" target="_blank" rel="noopener noreferrer" className="contact-pill">
                 Telegram: @kaelynapibot
               </a>

@@ -37,7 +37,8 @@ const nextConfig = {
   async rewrites() {
     const beforeFiles = [
       // POST /upload (GET /upload diarahkan ke /uploader oleh Express)
-      { source: "/upload", destination: "/api/__x/upload" }
+      { source: "/upload", destination: "/api/__x/upload" },
+      { source: "/request-feature/api", destination: "/api/__x/api/request-feature" }
     ];
     if (categories.length) {
       beforeFiles.push({

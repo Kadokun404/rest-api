@@ -48,6 +48,7 @@ import { todayUTC, kvGet, kvSet, kvSetEx, kvDel, kvScan, kvMGet } from "./store.
 import { sendVerificationEmail } from "./mail.js";
 import { handleMediaProxy, buildPermanentUrl, inferExt } from "./mediaProxy.js";
 import { uploadToGitHub } from "./services/githubStorage.js";
+import { sendTelegramNotification } from "./services/telegram-notify.js";
 
 const app = express();
 
@@ -150,6 +151,59 @@ app.get("/api/maintenance", (req, res) => {
   return sendSuccess(res, {
     enabled,
     message: process.env.MAINTENANCE_MESSAGE || "Server sedang dalam perbaikan (maintenance). Silakan coba lagi nanti."
+  });
+});
+
+app.all(["/api/request-feature", "/request-feature/api"], async (req, res) => {
+  const params = { ...(req.query || {}), ...(req.body || {}) };
+  const nama = String(params.nama || params.name || "").trim();
+  const namaFitur = String(params.nama_fitur || params.fitur || params.feature || params.feature_name || "").trim();
+  const deskripsi = String(params.deskripsi || params.desc || params.description || params.detail || "").trim();
+  const kategori = String(params.kategori || params.category || "General").trim();
+  const kontak = String(params.kontak || params.contact || params.telegram || params.wa || "").trim();
+
+  if (!nama || !namaFitur || !deskripsi) {
+    return sendError(res, 400, "Parameter 'nama', 'nama_fitur', dan 'deskripsi' wajib diisi!");
+  }
+
+  const ip = req.headers["x-forwarded-for"]?.split(",")[0]?.trim() || req.socket?.remoteAddress || "-";
+  const userAgent = req.headers["user-agent"] || "-";
+
+  const timeStr = new Date().toLocaleString("id-ID", {
+    timeZone: "Asia/Makassar",
+    dateStyle: "full",
+    timeStyle: "medium"
+  });
+
+  const telegramMsg =
+`🚀 *REQUEST FITUR BARU (KADOKUNN.COM)*
+
+👤 *Nama Pengirim:* ${nama}
+💡 *Nama Fitur:* ${namaFitur}
+🏷️ *Kategori:* ${kategori}
+📱 *Kontak:* ${kontak || "-"}
+
+📝 *Deskripsi & Detail:*
+${deskripsi}
+
+⏰ *Waktu:* ${timeStr} WITA
+🌐 *IP:* \`${ip}\`
+💻 *User-Agent:* \`${userAgent.slice(0, 100)}\``;
+
+  const teleRes = await sendTelegramNotification(telegramMsg);
+
+  return sendSuccess(res, {
+    success: true,
+    delivered_to_telegram: Boolean(teleRes.ok),
+    message: "Request fitur berhasil dikirim langsung ke Telegram Papa Kado!",
+    data: {
+      nama,
+      nama_fitur: namaFitur,
+      kategori,
+      deskripsi,
+      kontak: kontak || null,
+      sent_at: timeStr + " WITA"
+    }
   });
 });
 

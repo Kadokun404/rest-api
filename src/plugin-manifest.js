@@ -48,6 +48,7 @@ export const pluginManifest = [
   { category: "tools", name: "google-tts", routePath: "/tools/google-tts", load: () => import("./plugins/tools/google-tts.js") },
   { category: "tools", name: "hd", routePath: "/tools/hd", load: () => import("./plugins/tools/hd.js") },
   { category: "tools", name: "image-enlarger", routePath: "/tools/image-enlarger", load: () => import("./plugins/tools/image-enlarger.js") },
+  { category: "tools", name: "request-feature", routePath: "/tools/request-feature", load: () => import("./plugins/tools/request-feature.js") },
   { category: "tools", name: "ruangemail", routePath: "/tools/ruangemail", load: () => import("./plugins/tools/ruangemail.js") },
   { category: "tools", name: "t2v", routePath: "/tools/t2v", load: () => import("./plugins/tools/t2v.js") },
   { category: "tools", name: "tempmail", routePath: "/tools/tempmail", load: () => import("./plugins/tools/tempmail.js") },
