@@ -6,39 +6,39 @@ import { SITE } from "@/lib/site";
 export default function HomePage() {
   return (
     <div className="container fade-in">
-      {/* ---------- HERO SECTION (SENSUAL CYBERPUNK NOIR) ---------- */}
+      {/* ---------- HERO SECTION (ZELAI / LINEAR DEVELOPER AESTHETIC) ---------- */}
       <section className="hero mistral-hero">
         <div className="mistral-badge-row">
           <span className="mistral-pixel-badge">
             <span className="pixel-square" />
-            ARASHI REST API · SENSUAL &amp; POWERFUL ENGINE
+            KADOKUNN DEVELOPER PLATFORM · 55+ ENDPOINTS READY
           </span>
           <span className="mistral-status-pill">
             <span className="status-live-dot" />
-            Sange &amp; Aktif 24/7 · 99.9% Uptime
+            All Systems Operational · 99.9% Uptime
           </span>
         </div>
 
         <h1 className="mistral-headline">
-          Sensual &amp; Elegan, <br />
-          <span className="mistral-flame-text">API Tanpa Batas.</span>
+          Developer First, <br />
+          <span className="mistral-flame-text">Every API in One Hub.</span>
         </h1>
 
         <p className="lead mistral-lead">
-          Arashi Api&apos;s menyediakan ekosistem REST API publik dan VIP berkecepatan tinggi:
-          AI berotak pintar, anime &amp; scraper terlengkap, downloader media tanpa watermark,
-          dan otomasi bot siap pakai dengan respon JSON konsisten.
+          Arashi Api&apos;s menyediakan gateway REST API modern berkecepatan tinggi:
+          integrasi multi-model AI cerdas, media &amp; anime scraper terlengkap, downloader tanpa watermark,
+          QRIS instan, dan otomasi siap pakai dengan format response JSON konsisten.
         </p>
 
         <div className="hero-actions">
           <Link href="/endpoints" className="btn btn-primary mistral-btn-primary">
-            Jelajahi 150+ Endpoints <span className="arrow-icon">→</span>
+            Jelajahi 55+ Endpoints <span className="arrow-icon">→</span>
           </Link>
           <Link href="/docs" className="btn mistral-btn-secondary">
             Dokumentasi API
           </Link>
-          <Link href="/premium" className="btn mistral-btn-secondary">
-            Paket VIP Premium
+          <Link href="/uploader" className="btn mistral-btn-secondary">
+            File Uploader
           </Link>
         </div>
 
@@ -54,24 +54,24 @@ export default function HomePage() {
       {/* ---------- PLATFORM CAPABILITIES ---------- */}
       <section className="section">
         <div className="section-header-block">
-          <span className="sub-badge" style={{ color: "var(--accent)", letterSpacing: "0.1em" }}>
-            [ SENSUAL PLATFORM CAPABILITIES ]
+          <span className="sub-badge">
+            [ ARCHITECTURE &amp; CAPABILITIES ]
           </span>
           <h2 className="section-heading">Fitur &amp; Keunggulan Arashi API</h2>
           <p className="muted" style={{ margin: "4px 0 0", fontSize: 14 }}>
-            Dibangun khusus untuk developer modern, bot developer, dan aplikasi web performa tinggi.
+            Infrastruktur handal yang dirancang khusus untuk developer modern, bot developer, dan aplikasi web performa tinggi.
           </p>
         </div>
 
         <div className="grid grid-2 mistral-cards-grid">
           <div className="card mistral-card">
             <div className="mistral-card-num">[ 01 ]</div>
-            <h3 className="mistral-card-title">AI Brain &amp; Engine Pintar</h3>
+            <h3 className="mistral-card-title">Multi-Model AI &amp; Voice Engines</h3>
             <p className="muted mistral-card-desc">
-              Integrasi multi-model AI cerdas, natural language chat, text-to-speech sensual, dan image processing siap pakai untuk bot WhatsApp maupun web app kamu.
+              Akses cepat ke model AI cerdas (Gemini, ChatGPT), natural language processing, Tsundere TTS &amp; Google TTS bersuara jernih, serta image analysis siap pakai.
             </p>
             <div className="mistral-card-footer">
-              <Link href="/endpoints?category=ai" className="mistral-card-link">
+              <Link href="/endpoints?cat=ai" className="mistral-card-link">
                 Coba AI endpoints →
               </Link>
             </div>
@@ -79,35 +79,35 @@ export default function HomePage() {
 
           <div className="card mistral-card">
             <div className="mistral-card-num">[ 02 ]</div>
-            <h3 className="mistral-card-title">Ultimate Anime &amp; Media Scraper</h3>
+            <h3 className="mistral-card-title">Media Downloader &amp; Scraper Terlengkap</h3>
             <p className="muted mistral-card-desc">
-              Scraper tercepat &amp; terlengkap: AnimeIDHentai, NekoPoi, Otakudesu, Hanime, streaming m3u8, dan komik reader tanpa ribet atau terhalang proteksi.
+              Ekstraksi media tanpa watermark dari TikTok, YouTube, Spotify, Instagram, CapCut, dan 10+ platform lain dengan auto-quality selector dan bitrate optimal.
             </p>
             <div className="mistral-card-footer">
-              <Link href="/endpoints?category=anime" className="mistral-card-link">
-                Eksplorasi anime scraper →
+              <Link href="/endpoints?cat=downloader" className="mistral-card-link">
+                Eksplorasi downloader →
               </Link>
             </div>
           </div>
 
           <div className="card mistral-card">
             <div className="mistral-card-num">[ 03 ]</div>
-            <h3 className="mistral-card-title">Performa &amp; Latency Sub-100ms</h3>
+            <h3 className="mistral-card-title">Otaku &amp; Anime Ecosystem</h3>
             <p className="muted mistral-card-desc">
-              Dijalankan di infrastruktur Vercel Edge Network global dengan optimasi kompresi response dan intelligent caching untuk kecepatan maksimal.
+              Scraper anime &amp; manga terlengkap: NekoPoi, Hanime, HentaiCity, Rule34, Doujin, dan streaming m3u8 direct URL tanpa ribet terhalang proteksi.
             </p>
             <div className="mistral-card-footer">
-              <Link href="/status" className="mistral-card-link">
-                Cek status latency →
+              <Link href="/endpoints?cat=anime" className="mistral-card-link">
+                Eksplorasi anime scraper →
               </Link>
             </div>
           </div>
 
           <div className="card mistral-card">
             <div className="mistral-card-num">[ 04 ]</div>
-            <h3 className="mistral-card-title">QRIS Instan &amp; VIP Access</h3>
+            <h3 className="mistral-card-title">Dynamic QRIS &amp; Sub-80ms Latency</h3>
             <p className="muted mistral-card-desc">
-              Integrasi pembuatan barcode QRIS dinamis otomatis dengan webhook callback untuk verifikasi pembayaran real-time di bot WhatsApp dan web store.
+              Generate QRIS dinamis otomatis dengan status callback real-time untuk otomasi deposit bot WhatsApp, toko nokos, dan serverless deployment di Vercel Edge.
             </p>
             <div className="mistral-card-footer">
               <Link href="/payment" className="mistral-card-link">
@@ -122,7 +122,7 @@ export default function HomePage() {
       <section className="section section-last">
         <div className="card mistral-support-card">
           <div className="mistral-support-content">
-            <div className="mistral-support-icon">♥</div>
+            <div className="mistral-support-icon">⚡</div>
             <div>
               <h3 style={{ margin: "0 0 4px", fontSize: 16, fontWeight: 700, color: "var(--text)" }}>
                 Butuh Bantuan atau Integrasi Khusus?

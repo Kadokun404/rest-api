@@ -62,6 +62,11 @@ export default function CodePlayground() {
   return (
     <div className="code-playground-wrap">
       <div className="code-playground-tabs">
+        <div className="playground-window-controls" aria-hidden="true">
+          <span className="window-dot dot-1" />
+          <span className="window-dot dot-2" />
+          <span className="window-dot dot-3" />
+        </div>
         {SNIPPETS.map((tab) => (
           <button
             key={tab.id}
