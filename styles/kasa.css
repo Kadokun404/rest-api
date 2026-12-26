@@ -1,0 +1,1809 @@
+/* ==========================================================================
+   KADOKUN KASA // Editorial Neobrutalist QRIS Terminal
+   Archival Newsprint × Carbon Ink × Acid Chartreuse × Bank Cobalt
+   Zero soft blur shadows. Zero AI rainbow gradients. Pure tactile print craft.
+   ========================================================================== */
+
+.kasa-shell {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: #f3efe6;
+  color: #111110;
+  font-family: var(--font-sans);
+  overflow-x: clip;
+}
+
+/* Tactile archival paper stock noise layer (not a sterile grid!) */
+.kasa-paper-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.kasa-shell > header,
+.kasa-shell > main,
+.kasa-shell > footer,
+.kasa-shell > .kasa-ticker {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   1. ARCHITECTURAL TOP LEDGER RAIL
+   ========================================================================== */
+.kasa-rail {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fcfbf7;
+  border-bottom: 3px solid #111110;
+}
+
+.kasa-rail-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  min-height: 60px;
+}
+
+.kasa-brand-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 16px;
+  border-right: 2.5px solid #111110;
+  background: #fcfbf7;
+  transition: background-color 0.12s ease;
+  flex: 1;
+}
+
+@media (min-width: 860px) {
+  .kasa-brand-cell { flex: none; padding: 10px 18px; }
+}
+
+.kasa-brand-cell:hover {
+  background: #d4ff00;
+}
+
+.kasa-brand-svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: block;
+}
+
+.kasa-brand-word {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.kasa-brand-title {
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.kasa-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #5b5952;
+  margin-top: 2px;
+}
+
+.kasa-clock-cell {
+  display: none;
+  align-items: center;
+  gap: 9px;
+  padding: 0 18px;
+  border-right: 2.5px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111110;
+  background: #f3efe6;
+}
+
+.kasa-live-sq {
+  width: 9px;
+  height: 9px;
+  background: #ff3b1f;
+  border: 1.5px solid #111110;
+  flex: none;
+  animation: kasa-blink 1.6s steps(2, start) infinite;
+}
+
+@keyframes kasa-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.kasa-nav {
+  display: none;
+  align-items: stretch;
+  margin-left: auto;
+}
+
+.kasa-nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 18px;
+  border-left: 2.5px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: #fcfbf7;
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.kasa-nav-link:hover {
+  background: #d4ff00;
+}
+
+.kasa-nav-link.is-utility {
+  background: #111110;
+  color: #d4ff00;
+  gap: 6px;
+}
+
+.kasa-nav-link.is-utility:hover {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-menu-btn {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  background: #d4ff00;
+  color: #111110;
+  border: none;
+  border-left: 2.5px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kasa-menu-btn:hover {
+  background: #111110;
+  color: #d4ff00;
+}
+
+.kasa-mobile-drawer {
+  border-top: 2.5px solid #111110;
+  background: #fcfbf7;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.kasa-mobile-drawer a {
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-bottom: 2px solid #111110;
+  border-right: 2px solid #111110;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kasa-mobile-drawer a:nth-child(even) {
+  border-right: none;
+}
+
+.kasa-mobile-drawer a:last-child {
+  grid-column: 1 / -1;
+  border-right: none;
+  border-bottom: none;
+  background: #111110;
+  color: #d4ff00;
+}
+
+.kasa-mobile-drawer a:hover {
+  background: #d4ff00;
+  color: #111110;
+}
+
+@media (min-width: 860px) {
+  .kasa-clock-cell { display: inline-flex; }
+  .kasa-nav { display: flex; }
+  .kasa-menu-btn, .kasa-mobile-drawer { display: none; }
+}
+
+/* ==========================================================================
+   2. MAIN STAGE CONTAINER & TWO-COLUMN POS DESK
+   ========================================================================== */
+.kasa-main {
+  width: 100%;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 20px 14px 48px;
+}
+
+@media (min-width: 640px) {
+  .kasa-main { padding: 28px 24px 64px; }
+}
+
+.kasa-desk {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 3px solid #111110;
+  background: #fcfbf7;
+  box-shadow: 7px 7px 0 #111110;
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 960px) {
+  .kasa-desk {
+    grid-template-columns: minmax(0, 1.24fr) minmax(350px, 0.9fr);
+    box-shadow: 10px 10px 0 #111110;
+  }
+}
+
+/* --- LEFT COLUMN: THE TACTILE REGISTER --- */
+.kasa-register {
+  padding: 22px 18px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  border-bottom: 3px solid #111110;
+}
+
+@media (min-width: 640px) {
+  .kasa-register { padding: 28px 28px 32px; gap: 22px; }
+}
+
+@media (min-width: 960px) {
+  .kasa-register {
+    border-bottom: none;
+    border-right: 3px solid #111110;
+    padding: 32px 34px 36px;
+  }
+}
+
+.kasa-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #111110;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.kasa-kicker-blue {
+  color: #1838ff;
+}
+
+.kasa-kicker-code {
+  background: #111110;
+  color: #d4ff00;
+  padding: 3px 8px;
+  font-size: 10.5px;
+}
+
+.kasa-title {
+  margin: 0;
+  font-size: clamp(34px, 6.2vw, 56px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: #111110;
+}
+
+.kasa-title-mark {
+  display: inline-block;
+  background: #d4ff00;
+  color: #111110;
+  border: 3px solid #111110;
+  box-shadow: 5px 5px 0 #111110;
+  padding: 2px 12px 5px;
+  margin-top: 6px;
+  transform: rotate(-1deg);
+}
+
+.kasa-lead {
+  margin: 12px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: #3a3832;
+  max-width: 540px;
+}
+
+/* Digital Register LCD Screen */
+.kasa-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.kasa-lcd {
+  border: 3px solid #111110;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #111110;
+  transition: box-shadow 0.12s ease;
+}
+
+.kasa-lcd:focus-within {
+  box-shadow: 6px 6px 0 #1838ff;
+}
+
+.kasa-lcd-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 14px;
+  background: #d4ff00;
+  border-bottom: 2.5px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kasa-lcd-limit {
+  color: #111110;
+  opacity: 0.85;
+}
+
+.kasa-lcd-input-row {
+  display: flex;
+  align-items: center;
+  padding: 8px 14px;
+  gap: 10px;
+  background: #ffffff;
+}
+
+.kasa-currency {
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 4.5vw, 30px);
+  font-weight: 700;
+  color: #1838ff;
+  user-select: none;
+}
+
+.kasa-amount-input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: clamp(28px, 6vw, 40px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #111110;
+  padding: 6px 0;
+}
+
+.kasa-amount-input::placeholder {
+  color: #c2bcaf;
+}
+
+.kasa-clear-key {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 2px solid #111110;
+  background: #f3efe6;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  box-shadow: 2px 2px 0 #111110;
+  transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.kasa-clear-key:hover {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+.kasa-clear-key:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.kasa-alert-strip {
+  padding: 9px 13px;
+  border: 2.5px solid #111110;
+  background: #ff3b1f;
+  color: #fcfbf7;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 4px 4px 0 #111110;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Denomination Banknote Chips + Additive Keys */
+.kasa-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #46443d;
+}
+
+.kasa-denoms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .kasa-denoms { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+.kasa-denom-btn {
+  padding: 11px 6px;
+  border: 2.5px solid #111110;
+  background: #fcfbf7;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 #111110;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+  text-align: center;
+}
+
+.kasa-denom-btn:hover {
+  background: #d4ff00;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111110;
+}
+
+.kasa-denom-btn:active,
+.kasa-denom-btn.is-active {
+  background: #111110;
+  color: #d4ff00;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111110;
+}
+
+.kasa-adders {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.kasa-adder-btn {
+  padding: 7px 6px;
+  border: 2px solid #111110;
+  background: #ede7da;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  transition: background-color 0.1s ease;
+}
+
+.kasa-adder-btn:hover {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-adder-btn.is-reset:hover {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+/* Purpose Tags & Memo */
+.kasa-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.kasa-tag-btn {
+  padding: 6px 12px;
+  border: 2px solid #111110;
+  background: #fcfbf7;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 2.5px 2.5px 0 #111110;
+  transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.kasa-tag-btn:hover {
+  background: #d4ff00;
+}
+
+.kasa-tag-btn.is-active {
+  background: #1838ff;
+  color: #fcfbf7;
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 1px 1px 0 #111110;
+}
+
+.kasa-memo-input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 2.5px solid #111110;
+  background: #ffffff;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  outline: none;
+  box-shadow: 3px 3px 0 #111110;
+}
+
+.kasa-memo-input:focus {
+  box-shadow: 4px 4px 0 #1838ff;
+}
+
+.kasa-memo-input::placeholder {
+  color: #8a867b;
+}
+
+/* Primary CTA */
+.kasa-cta {
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 22px;
+  border: 3px solid #111110;
+  background: #1838ff;
+  color: #fcfbf7;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 6px 6px 0 #111110;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.12s ease;
+}
+
+.kasa-cta:hover:not(:disabled) {
+  background: #111110;
+  color: #d4ff00;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0 #1838ff;
+}
+
+.kasa-cta:active:not(:disabled) {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0 #111110;
+}
+
+.kasa-cta:disabled {
+  background: #d7d1c3;
+  color: #6b685f;
+  cursor: not-allowed;
+  box-shadow: 3px 3px 0 #111110;
+}
+
+.kasa-cta-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: #d4ff00;
+  color: #111110;
+  border: 2px solid #111110;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.kasa-cta:disabled .kasa-cta-arrow {
+  background: #e5decb;
+  color: #6b685f;
+}
+
+/* Compact Spec Footer inside Register */
+.kasa-register-specs {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 2px solid #111110;
+  background: #f3efe6;
+}
+
+.kasa-spec-item {
+  padding: 9px 10px;
+  border-right: 2px solid #111110;
+  font-family: var(--font-mono);
+}
+
+.kasa-spec-item:last-child {
+  border-right: none;
+}
+
+.kasa-spec-k {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #5b5952;
+  text-transform: uppercase;
+}
+
+.kasa-spec-v {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: #111110;
+  margin-top: 2px;
+}
+
+/* --- RIGHT COLUMN: PHYSICAL RECEIPT PAPER BAY --- */
+.kasa-slip-bay {
+  position: relative;
+  background: #e5decb;
+  padding: 24px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .kasa-slip-bay { padding: 28px 26px 38px; }
+}
+
+/* Subtle diagonal drafting corner accent (not full grid bg!) */
+.kasa-bay-label {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3a3832;
+}
+
+/* Mechanical Printer Slot */
+.kasa-printer-slot {
+  width: 100%;
+  max-width: 406px;
+  height: 16px;
+  background: #111110;
+  border: 2.5px solid #111110;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.kasa-printer-slot::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -4px;
+  height: 6px;
+  background: #2b2b27;
+}
+
+.kasa-slot-screw {
+  width: 6px;
+  height: 6px;
+  background: #d4ff00;
+  display: block;
+}
+
+/* Unified Thermal Slip + Sawtooth Bottom Edge with seamless shadow */
+.kasa-slip-unit {
+  position: relative;
+  z-index: 3;
+  width: calc(100% - 16px);
+  max-width: 382px;
+  margin-top: -5px;
+  filter: drop-shadow(7px 7px 0 #111110);
+  animation: kasa-feed 0.25s ease-out;
+}
+
+.kasa-slip {
+  position: relative;
+  width: 100%;
+  background: #fcfbf7;
+  border-left: 3px solid #111110;
+  border-right: 3px solid #111110;
+  border-top: 3px solid #111110;
+  padding: 18px 18px 20px;
+}
+
+@keyframes kasa-feed {
+  from { opacity: 0.7; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Authentic Sawtooth Torn Bottom Paper Edge */
+.kasa-slip-teeth {
+  width: 100%;
+  height: 13px;
+  background:
+    linear-gradient(-45deg, transparent 7px, #111110 7px, #111110 9.5px, #fcfbf7 9.5px),
+    linear-gradient(45deg, transparent 7px, #111110 7px, #111110 9.5px, #fcfbf7 9.5px);
+  background-size: 16px 13px;
+  background-repeat: repeat-x;
+}
+
+.kasa-slip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed #111110;
+  margin-bottom: 14px;
+}
+
+.kasa-slip-merchant {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.kasa-slip-time {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #5b5952;
+  margin-top: 2px;
+}
+
+.kasa-slip-pill {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border: 2px solid #111110;
+  background: #d4ff00;
+  color: #111110;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kasa-slip-pill.is-live {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-slip-pill.is-paid {
+  background: #00a859;
+  color: #fcfbf7;
+}
+
+.kasa-slip-pill.is-err {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+/* Preview Viewfinder (Idle State) */
+.kasa-viewfinder {
+  position: relative;
+  border: 2.5px dashed #111110;
+  background: #f3efe6;
+  padding: 20px 16px;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.kasa-vf-corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: #111110;
+  border-style: solid;
+}
+
+.kasa-vf-corner.tl { top: 6px; left: 6px; border-width: 3px 0 0 3px; }
+.kasa-vf-corner.tr { top: 6px; right: 6px; border-width: 3px 3px 0 0; }
+.kasa-vf-corner.bl { bottom: 6px; left: 6px; border-width: 0 0 3px 3px; }
+.kasa-vf-corner.br { bottom: 6px; right: 6px; border-width: 0 3px 3px 0; }
+
+.kasa-vf-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  background: #d4ff00;
+  border: 2.5px solid #111110;
+  box-shadow: 3px 3px 0 #111110;
+  margin-bottom: 10px;
+}
+
+.kasa-vf-title {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kasa-vf-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #5b5952;
+  line-height: 1.4;
+}
+
+/* Ledger Rows inside Slip */
+.kasa-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.kasa-ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.kasa-ledger-k {
+  color: #5b5952;
+  font-size: 11px;
+  text-transform: uppercase;
+  flex: none;
+}
+
+.kasa-ledger-v {
+  font-weight: 700;
+  color: #111110;
+  text-align: right;
+  word-break: break-word;
+}
+
+.kasa-slip-total-box {
+  border: 2.5px solid #111110;
+  background: #d4ff00;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.kasa-slip-total-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kasa-slip-total-val {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Barcode Aesthetic Footer inside Slip */
+.kasa-barcode-wrap {
+  border-top: 2px dashed #111110;
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.kasa-barcode-caption {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: #5b5952;
+  text-transform: uppercase;
+}
+
+/* --- CREATING / PRINTING STATE --- */
+.kasa-print-box {
+  padding: 20px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.kasa-print-bar {
+  width: 100%;
+  height: 16px;
+  border: 2.5px solid #111110;
+  background: #f3efe6;
+  overflow: hidden;
+  position: relative;
+}
+
+.kasa-print-bar-fill {
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #1838ff,
+    #1838ff 10px,
+    #d4ff00 10px,
+    #d4ff00 20px
+  );
+  animation: kasa-slide 1s linear infinite;
+}
+
+@keyframes kasa-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.kasa-print-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.kasa-print-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 2px solid #111110;
+  background: #f3efe6;
+}
+
+/* --- ACTIVE QR STATE --- */
+.kasa-timer-block {
+  border: 2.5px solid #111110;
+  background: #111110;
+  color: #d4ff00;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+}
+
+.kasa-timer-block.is-urgent {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+.kasa-timer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.kasa-timer-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.kasa-timer-fill {
+  height: 100%;
+  background: #d4ff00;
+  transition: width 1s linear;
+}
+
+.kasa-timer-block.is-urgent .kasa-timer-fill {
+  background: #fcfbf7;
+}
+
+.kasa-qr-frame {
+  background: #ffffff;
+  border: 3px solid #111110;
+  box-shadow: 4px 4px 0 #111110;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.kasa-qr-tag {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+  border-bottom: 2px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.kasa-qr-img {
+  width: 216px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.kasa-qr-ref-row {
+  width: 100%;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1.5px dashed #111110;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: #3a3832;
+}
+
+.kasa-mini-copy {
+  padding: 3px 8px;
+  border: 2px solid #111110;
+  background: #f3efe6;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  flex: none;
+}
+
+.kasa-mini-copy:hover {
+  background: #d4ff00;
+}
+
+.kasa-slip-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kasa-slip-btn {
+  padding: 10px 10px;
+  border: 2.5px solid #111110;
+  background: #fcfbf7;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #111110;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+}
+
+.kasa-slip-btn:hover {
+  background: #d4ff00;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 #111110;
+}
+
+.kasa-slip-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111110;
+}
+
+.kasa-slip-btn.is-cobalt {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-slip-btn.is-cobalt:hover {
+  background: #111110;
+  color: #d4ff00;
+}
+
+.kasa-slip-btn.is-danger {
+  grid-column: 1 / -1;
+  background: #f3efe6;
+  color: #ff3b1f;
+}
+
+.kasa-slip-btn.is-danger:hover {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+.kasa-slip-tip {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border: 2px dashed #111110;
+  background: #f3efe6;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #3a3832;
+}
+
+/* --- PAID & ERROR STAMPS --- */
+.kasa-stamp-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 6px 0 16px;
+}
+
+.kasa-rubber-stamp {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 4px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transform: rotate(-6deg);
+  box-shadow: 5px 5px 0 #111110;
+  animation: kasa-slam 0.28s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.kasa-rubber-stamp.is-paid {
+  background: #00a859;
+  color: #fcfbf7;
+}
+
+.kasa-rubber-stamp.is-err {
+  background: #ff3b1f;
+  color: #fcfbf7;
+}
+
+@keyframes kasa-slam {
+  0% { opacity: 0; transform: scale(1.6) rotate(-14deg); }
+  100% { opacity: 1; transform: scale(1) rotate(-6deg); }
+}
+
+.kasa-err-msg {
+  padding: 12px;
+  border: 2.5px solid #111110;
+  background: #fee2e2;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   3. LOCAL SESSION HISTORY LEDGER
+   ========================================================================== */
+.kasa-history {
+  margin-top: 22px;
+  border: 3px solid #111110;
+  background: #fcfbf7;
+  box-shadow: 5px 5px 0 #111110;
+}
+
+.kasa-history-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #111110;
+  color: #fcfbf7;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kasa-history-clear {
+  background: transparent;
+  border: 1.5px solid #d4ff00;
+  color: #d4ff00;
+  padding: 3px 9px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kasa-history-clear:hover {
+  background: #d4ff00;
+  color: #111110;
+}
+
+.kasa-history-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.kasa-history-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 16px;
+  border-bottom: 2px solid #111110;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+
+.kasa-history-row:last-child {
+  border-bottom: none;
+}
+
+.kasa-history-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.kasa-hist-status {
+  padding: 2px 7px;
+  border: 2px solid #111110;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.kasa-hist-status.paid { background: #00a859; color: #fcfbf7; }
+.kasa-hist-status.pending { background: #d4ff00; color: #111110; }
+.kasa-hist-status.cancelled { background: #ede7da; color: #5b5952; }
+
+/* ==========================================================================
+   4. MECHANICAL MARQUEE TICKER BAND
+   ========================================================================== */
+.kasa-ticker {
+  width: 100%;
+  background: #111110;
+  color: #d4ff00;
+  border-top: 3px solid #111110;
+  border-bottom: 3px solid #111110;
+  overflow: hidden;
+  padding: 11px 0;
+  user-select: none;
+}
+
+.kasa-ticker-track {
+  display: flex;
+  width: max-content;
+  gap: 32px;
+  animation: kasa-marquee 26s linear infinite;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.kasa-ticker:hover .kasa-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes kasa-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.kasa-ticker-sep {
+  color: #ff3b1f;
+  margin-left: 32px;
+}
+
+/* ==========================================================================
+   5. SECTIONS: CHANNEL LEDGER, PROTOCOL BLUEPRINT, FAQ, SUPPORT BLOCK
+   ========================================================================== */
+.kasa-section {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 46px 14px 0;
+  scroll-margin-top: 76px;
+}
+
+@media (min-width: 640px) {
+  .kasa-section { padding: 56px 24px 0; }
+}
+
+.kasa-sec-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+@media (min-width: 768px) {
+  .kasa-sec-head {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kasa-sec-index {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: #111110;
+  color: #d4ff00;
+  padding: 3px 9px;
+  margin-bottom: 8px;
+}
+
+.kasa-sec-title {
+  margin: 0;
+  font-size: clamp(26px, 4.5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.kasa-sec-desc {
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #46443d;
+  max-width: 480px;
+}
+
+/* Filter Folder Tabs */
+.kasa-filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kasa-tab {
+  padding: 8px 13px;
+  border: 2.5px solid #111110;
+  background: #fcfbf7;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 3px 3px 0 #111110;
+  transition: transform 0.08s ease, background-color 0.1s ease;
+}
+
+.kasa-tab:hover {
+  background: #d4ff00;
+}
+
+.kasa-tab.is-active {
+  background: #111110;
+  color: #d4ff00;
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 #111110;
+}
+
+/* Zero-Gap Clearinghouse Matrix */
+.kasa-matrix {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  border-top: 3px solid #111110;
+  border-left: 3px solid #111110;
+  background: #fcfbf7;
+  box-shadow: 7px 7px 0 #111110;
+}
+
+.kasa-matrix-cell {
+  border-right: 3px solid #111110;
+  border-bottom: 3px solid #111110;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fcfbf7;
+  transition: background-color 0.1s ease;
+}
+
+.kasa-matrix-cell:hover {
+  background: #d4ff00;
+}
+
+.kasa-matrix-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.kasa-matrix-code {
+  color: #5b5952;
+}
+
+.kasa-matrix-cat {
+  padding: 2px 6px;
+  border: 1.5px solid #111110;
+  background: #f3efe6;
+  color: #111110;
+  text-transform: uppercase;
+}
+
+.kasa-matrix-cat.bank {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-matrix-name {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 4-Step Protocol Strip */
+.kasa-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  border: 3px solid #111110;
+  background: #fcfbf7;
+  box-shadow: 7px 7px 0 #111110;
+}
+
+@media (min-width: 720px) {
+  .kasa-steps { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1040px) {
+  .kasa-steps { grid-template-columns: repeat(4, 1fr); }
+}
+
+.kasa-step-card {
+  padding: 22px 20px;
+  border-bottom: 3px solid #111110;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.kasa-step-card:last-child {
+  border-bottom: none;
+}
+
+@media (min-width: 720px) {
+  .kasa-step-card { border-right: 3px solid #111110; }
+  .kasa-step-card:nth-child(2n) { border-right: none; }
+  .kasa-step-card:nth-last-child(-n+2) { border-bottom: none; }
+}
+
+@media (min-width: 1040px) {
+  .kasa-step-card { border-bottom: none; border-right: 3px solid #111110; }
+  .kasa-step-card:nth-child(2n) { border-right: 3px solid #111110; }
+  .kasa-step-card:last-child { border-right: none; }
+}
+
+.kasa-step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2.5px solid #111110;
+  background: #d4ff00;
+  box-shadow: 3px 3px 0 #111110;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.kasa-step-card:nth-child(even) .kasa-step-num {
+  background: #1838ff;
+  color: #fcfbf7;
+}
+
+.kasa-step-title {
+  margin: 4px 0 0;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.kasa-step-desc {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #46443d;
+}
+
+/* Honest FAQ Accordion */
+.kasa-faq-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: start;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .kasa-faq-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.kasa-faq-item {
+  border: 2.5px solid #111110;
+  background: #fcfbf7;
+  box-shadow: 4px 4px 0 #111110;
+}
+
+.kasa-faq-trigger {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  background: transparent;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  font-weight: 700;
+  font-size: 14.5px;
+}
+
+.kasa-faq-trigger:hover {
+  background: #f3efe6;
+}
+
+.kasa-faq-plus {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 2px solid #111110;
+  background: #d4ff00;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.kasa-faq-item.is-open .kasa-faq-plus {
+  background: #111110;
+  color: #d4ff00;
+}
+
+.kasa-faq-body {
+  padding: 0 16px 14px;
+  border-top: 2px dashed #111110;
+  padding-top: 12px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: #3a3832;
+}
+
+/* Cobalt Support Stamp Block */
+.kasa-support {
+  margin-top: 52px;
+  margin-bottom: 56px;
+  border: 3px solid #111110;
+  background: #1838ff;
+  color: #fcfbf7;
+  box-shadow: 8px 8px 0 #111110;
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (min-width: 820px) {
+  .kasa-support {
+    padding: 32px 34px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.kasa-support-eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  background: #d4ff00;
+  color: #111110;
+  border: 2px solid #111110;
+  margin-bottom: 10px;
+}
+
+.kasa-support-title {
+  margin: 0 0 6px;
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.kasa-support-sub {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(252, 251, 247, 0.88);
+  max-width: 520px;
+}
+
+.kasa-support-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  flex: none;
+}
+
+@media (min-width: 520px) {
+  .kasa-support-actions {
+    grid-template-columns: repeat(2, minmax(185px, auto));
+  }
+}
+
+.kasa-sup-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 2.5px solid #111110;
+  background: #fcfbf7;
+  color: #111110;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  box-shadow: 4px 4px 0 #111110;
+  transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.1s ease;
+}
+
+.kasa-sup-btn:hover {
+  background: #d4ff00;
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0 #111110;
+}
+
+.kasa-sup-btn.is-lime {
+  background: #d4ff00;
+}
+
+.kasa-sup-btn.is-lime:hover {
+  background: #fcfbf7;
+}
+
+/* ==========================================================================
+   6. ARCHITECTURAL FOOTER
+   ========================================================================== */
+.kasa-footer {
+  margin-top: auto;
+  background: #111110;
+  color: #f3efe6;
+  border-top: 3px solid #111110;
+}
+
+.kasa-footer-inner {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 28px 18px 34px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 768px) {
+  .kasa-footer-inner {
+    padding: 34px 24px 38px;
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.kasa-footer-big {
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  color: #d4ff00;
+}
+
+.kasa-footer-meta {
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #b7b3a8;
+}
+
+.kasa-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.kasa-footer-links a {
+  padding: 6px 11px;
+  border: 2px solid #3a3832;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #f3efe6;
+  transition: border-color 0.1s ease, background-color 0.1s ease, color 0.1s ease;
+}
+
+.kasa-footer-links a:hover {
+  border-color: #d4ff00;
+  background: #d4ff00;
+  color: #111110;
+}
+
+/* Secondary sub-page top bar */
+.kasa-subbar {
+  background: #fcfbf7;
+  border-bottom: 3px solid #111110;
+  margin-bottom: 12px;
+}
+
+.kasa-subbar-inner {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 12px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kasa-ticker-track,
+  .kasa-live-sq,
+  .kasa-print-bar-fill,
+  .kasa-rubber-stamp,
+  .kasa-slip {
+    animation: none !important;
+  }
+}

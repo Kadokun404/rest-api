@@ -180,26 +180,38 @@ export default function RequestFeatureForm() {
             type="submit"
             className="btn btn-primary btn-block"
             disabled={loading}
-            style={{ marginTop: 4, height: 44, fontSize: 14.5, fontWeight: 600 }}
+            style={{ marginTop: 4, minHeight: 48, fontSize: 14 }}
           >
-            {loading ? "Mengirim ke Telegram..." : "Kirim Request Fitur 🚀"}
+            {loading ? "Mengirim ke Telegram..." : "Kirim Request Fitur →"}
           </button>
         </form>
 
-        <div style={{ marginTop: 16, padding: "12px 14px", background: "var(--surface-2)", borderRadius: "var(--radius-sm)", fontSize: 12.5, color: "var(--muted)", display: "flex", alignItems: "center", gap: 10 }}>
-          <span style={{ fontSize: 18 }}>✈️</span>
-          <span>Setiap pesan yang dikirimkan akan langsung diteruskan secara otomatis ke Telegram Owner Kadokun.</span>
+        <div
+          style={{
+            marginTop: 16,
+            padding: "12px 14px",
+            background: "#f3efe6",
+            border: "2px dashed #111110",
+            fontSize: 12.5,
+            color: "#3a3832",
+            fontFamily: "var(--font-mono)"
+          }}
+        >
+          [INFO] Setiap request yang dikirim langsung diteruskan otomatis ke Telegram Owner Kadokun.
         </div>
       </div>
 
       {sentSuccess && (
-        <div className="card card-pad fade-in" style={{ background: "rgba(34, 197, 94, 0.08)", border: "1px solid rgba(34, 197, 94, 0.3)" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, color: "var(--ok)", fontWeight: 600, marginBottom: 8 }}>
-            <span>✅</span>
-            <span>Request Fitur Berhasil Terkirim!</span>
+        <div
+          className="card card-pad fade-in"
+          style={{ background: "#d4ff00", border: "3px solid #111110" }}
+        >
+          <div style={{ fontFamily: "var(--font-mono)", fontWeight: 800, marginBottom: 8 }}>
+            ✓ REQUEST FITUR BERHASIL TERKIRIM
           </div>
-          <p style={{ fontSize: 13, color: "var(--text-2)", margin: "0 0 8px" }}>
-            Terima kasih <strong>{sentSuccess.nama}</strong>! Request fitur <strong>&quot;{sentSuccess.namaFitur}&quot;</strong> ({sentSuccess.kategori}) sudah diterima oleh Papa Kado di Telegram pada pukul {sentSuccess.sentAt}.
+          <p style={{ fontSize: 13.5, color: "#111110", margin: 0 }}>
+            Terima kasih <strong>{sentSuccess.nama}</strong>! Request fitur{" "}
+            <strong>&quot;{sentSuccess.namaFitur}&quot;</strong> ({sentSuccess.kategori}) sudah diterima di Telegram pukul {sentSuccess.sentAt}.
           </p>
         </div>
       )}

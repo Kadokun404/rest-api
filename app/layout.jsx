@@ -1,45 +1,76 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono } from "next/font/google";
 import "@/styles/globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
+import "@/styles/kasa.css";
 import { ToastProvider } from "@/components/Toast";
-import { SITE, THEME_STORAGE } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-display",
+  display: "swap"
+});
 
-const TITLE = "Bayar QRIS · Kadokun";
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex-mono",
+  display: "swap"
+});
+
+const TITLE = "Kadokun Kasa — Terminal QRIS Instan";
 
 export const metadata = {
   metadataBase: new URL(SITE.url),
-  title: { default: TITLE, template: "%s · Kadokun" },
+  title: { default: TITLE, template: "%s · Kadokun Kasa" },
   description: SITE.description,
-  keywords: ["Bayar QRIS", "QRIS GoPay", "QRIS DANA", "QRIS OVO", "QRIS ShopeePay", "Kadokun Payment", "kadokunn.com"],
-  authors: [{ name: SITE.creator }],
+  keywords: [
+    "Kadokun Kasa",
+    "Bayar QRIS",
+    "QRIS Dinamis",
+    "QRIS GoPay",
+    "QRIS DANA",
+    "QRIS OVO",
+    "QRIS ShopeePay",
+    "kadokunn.com"
+  ],
+  authors: [{ name: SITE.creator, url: SITE.url }],
+  creator: SITE.creator,
   alternates: { canonical: "/" },
   manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon2.png", type: "image/png" }
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=2", sizes: "any" },
+      { url: "/favicon-32x32.png?v=2", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=2", sizes: "16x16", type: "image/png" }
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }]
+    shortcut: ["/favicon.ico?v=2"],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180", type: "image/png" }]
   },
   openGraph: {
     type: "website",
-    siteName: "Kadokun Payment",
+    locale: "id_ID",
+    siteName: "Kadokun Kasa · kadokunn.com",
     title: TITLE,
-    description: "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun. Terkonfirmasi otomatis.",
+    description:
+      "Cetak QRIS dinamis instan. Scan pakai GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — verifikasi otomatis 3 detik & struk PNG siap unduh.",
     url: SITE.url,
-    images: [{ url: "/og-image.jpg", width: 1600, height: 899, alt: TITLE }]
+    images: [
+      {
+        url: "/og-image.png?v=2",
+        width: 1200,
+        height: 630,
+        alt: "Kadokun Kasa — Bayar QRIS Instan Tanpa Ribet"
+      }
+    ]
   },
-  twitter: { 
-    card: "summary_large_image", 
-    title: TITLE, 
-    description: "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun. Terkonfirmasi otomatis.", 
-    images: ["/og-image.jpg"] 
+  twitter: {
+    card: "summary_large_image",
+    title: TITLE,
+    description:
+      "Cetak QRIS dinamis instan. Scan pakai GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — terverifikasi otomatis.",
+    images: ["/og-image.png?v=2"]
   }
 };
 
@@ -47,21 +78,19 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  colorScheme: "dark"
+  themeColor: "#F3EFE6",
+  colorScheme: "light"
 };
-
-const themeScript = `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE)});var d=s?s==='dark':true;var r=document.documentElement;if(d)r.classList.add('dark');r.style.colorScheme='dark';var m=document.createElement('meta');m.name='theme-color';m.content='#09090b';document.head.appendChild(m);}catch(e){}})();`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${inter.variable} ${mono.variable} dark`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
+    <html
+      lang="id"
+      className={`${bricolage.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
       <body>
-        <ToastProvider>
-          {children}
-        </ToastProvider>
+        <ToastProvider>{children}</ToastProvider>
       </body>
     </html>
   );
