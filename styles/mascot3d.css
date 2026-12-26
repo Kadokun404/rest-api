@@ -123,12 +123,28 @@
   border: none;
   padding: 0;
   margin: 0;
-  cursor: pointer;
+  cursor: grab;
   pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  touch-action: manipulation;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.kd-walker-hit.is-dragging,
+.kd-walker.is-dragging .kd-walker-hit {
+  cursor: grabbing;
+}
+
+.kd-walker.is-dragging {
+  z-index: 58;
+}
+
+.kd-walker.is-dragging .kd-walker-shadow {
+  opacity: 0.18;
+  transform: scale(0.7);
 }
 
 .kd-walker-hit:focus-visible {
@@ -281,15 +297,29 @@ html.dark .kd-walker-shadow {
   transform: translateY(-1px);
 }
 
-/* Dizzy stars & angry screen-bonk particle styling */
+/* Dizzy stars, sparkles & angry screen-bonk particle styling */
 .kd-w-particle.is-star {
   color: #eab308;
   font-size: 20px;
 }
 
+.kd-w-particle.is-sparkle {
+  color: var(--accent);
+  font-size: 19px;
+}
+
 .kd-w-particle.is-anger {
   color: #e11d48;
   font-size: 22px;
+}
+
+.kd-walker-bubble.is-whisper {
+  width: 196px;
+  padding: 7px 10px;
+  gap: 4px;
+  border-radius: 14px;
+  box-shadow: 2.5px 2.5px 0 var(--shadow-color);
+  opacity: 0.96;
 }
 
 /* Soft backdrop behind angry close-up mascot */
