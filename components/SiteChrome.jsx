@@ -51,7 +51,7 @@ export function SiteHeader({ showNav = true }) {
       <div className="kd-header-inner">
         <Link href="/" className="kd-brand">
           <img
-            src="/mascot-avatar.jpg"
+            src="/mascots/avatar-bust.webp"
             alt="Kadokun"
             className="kd-brand-avatar"
           />

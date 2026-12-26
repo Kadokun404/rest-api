@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import MascotGuide from "@/components/MascotGuide";
 import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { useToast } from "@/components/Toast";
 import { downloadQrisPng, downloadReceiptPng } from "@/lib/qrisCanvas";
@@ -24,10 +25,10 @@ const PRESETS = [
 const CATEGORIES = ["Donasi", "Bayar Bot", "Topup", "Jasa", "Lainnya"];
 
 const MASCOT_QUOTES = [
-  "Haii! Mau bayar berapa? ♪",
-  "Scan sekali, langsung lunas ♡",
-  "GoPay, DANA, OVO semua bisa!",
-  "Makasih sudah mampir yaa~"
+  "Haii! Aku pemandu QRIS kamu ♪",
+  "Scroll pelan-pelan, aku ikut turun~",
+  "Semua e-wallet & bank bisa di sini ♡",
+  "Klik aku buat lompat!"
 ];
 
 const STEPS = [
@@ -118,9 +119,10 @@ function getWibTime() {
 export default function KadokunPaymentPage() {
   const { toast } = useToast();
 
-  // Interactive mascot state
+  // Interactive 3D hero mascot state
   const [quoteIdx, setQuoteIdx] = useState(0);
   const [hopping, setHopping] = useState(false);
+  const [heroTilt, setHeroTilt] = useState({ rx: 0, ry: 0 });
 
   // Form state
   const [rawDigits, setRawDigits] = useState("25000");
@@ -185,7 +187,6 @@ export default function KadokunPaymentPage() {
     }
   }, []);
 
-  // Countdown during active QR phase
   useEffect(() => {
     if (phase !== "qr" || !deadline) return;
     const tick = () => {
@@ -225,7 +226,7 @@ export default function KadokunPaymentPage() {
           stopPolling();
           setPaidResult({ ...data.result, time: getWibTime() || "Baru saja" });
           setPhase("paid");
-          setQuoteIdx(1);
+          setQuoteIdx(2);
           toast("Pembayaran berhasil terverifikasi!", "ok");
           saveHistory((prev) =>
             prev.map((x) => (x.ref === target.ref ? { ...x, status: "paid" } : x))
@@ -242,7 +243,6 @@ export default function KadokunPaymentPage() {
     [stopPolling, toast, saveHistory]
   );
 
-  // Automatic 3s status polling
   useEffect(() => {
     if (phase !== "qr" || !payData?.ref) return;
     stoppedRef.current = false;
@@ -266,6 +266,17 @@ export default function KadokunPaymentPage() {
     setQuoteIdx((i) => (i + 1) % MASCOT_QUOTES.length);
     setHopping(false);
     requestAnimationFrame(() => setHopping(true));
+  }
+
+  function handleHeroPointerMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setHeroTilt({ rx: -(py * 12), ry: px * 14 });
+  }
+
+  function handleHeroPointerLeave() {
+    setHeroTilt({ rx: 0, ry: 0 });
   }
 
   async function handleSubmit(e) {
@@ -384,9 +395,12 @@ export default function KadokunPaymentPage() {
       <SiteHeader />
 
       <main className="kd-main">
-        {/* ================= HERO + MASCOT ================= */}
-        <section className="kd-hero">
+        {/* ================= STEP 01: HERO (Pose: hero.webp - waving & walking) ================= */}
+        <section id="hero" className="kd-hero" style={{ scrollMarginTop: 84 }}>
           <div className="kd-hero-copy">
+            <span className="kd-stair-connector">
+              <i /> Mulai di sini
+            </span>
             <h1 className="kd-hero-title">
               Bayar lewat QRIS,
               <br />
@@ -395,289 +409,315 @@ export default function KadokunPaymentPage() {
             <p className="kd-hero-sub">
               Masukkan nominal, buat kode QRIS dinamis, lalu scan pakai GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun. Status terverifikasi otomatis.
             </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 4 }}>
+              <a href="#bayar" className="btn btn-primary">
+                Mulai bayar ↓
+              </a>
+              <a href="#cara" className="btn">
+                Lihat cara bayar
+              </a>
+            </div>
           </div>
 
-          <div className="kd-mascot-wrap">
+          <div className="kd-hero-stage">
             <div className="kd-mascot-bubble" key={quoteIdx}>
               {phase === "paid" ? "Yeay, pembayaran lunas! ♡" : MASCOT_QUOTES[quoteIdx]}
             </div>
             <button
               type="button"
-              className={`kd-mascot-card ${hopping ? "is-hopping" : ""}`}
+              className={`kd-hero-3d-btn ${hopping ? "is-hopping" : ""}`}
               onClick={handleMascotTap}
+              onMouseMove={handleHeroPointerMove}
+              onMouseLeave={handleHeroPointerLeave}
               onAnimationEnd={() => setHopping(false)}
-              aria-label="Sapa maskot Kadokun"
+              style={{
+                transform: `rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`
+              }}
+              aria-label="Sapa maskot 3D Kadokun"
             >
               <img
-                src="/mascot-hero.jpg"
-                alt="Maskot Kadokun"
-                className="kd-mascot-img"
+                src="/mascots/hero.webp"
+                alt="Maskot 3D Kadokun menyapa"
+                className="kd-hero-3d-img"
               />
-              <div className="kd-mascot-foot">
-                <span>kadokunn.com</span>
-                <span className="kd-mascot-dot">
-                  <i /> online
-                </span>
-              </div>
+              <span className="kd-floor-shadow" aria-hidden="true" />
             </button>
           </div>
         </section>
 
-        {/* ================= MAIN QRIS CARD ================= */}
-        <section id="bayar" className="kd-panel kd-checkout" aria-label="Formulir Pembayaran QRIS">
+        {/* ================= STEP 02: CHECKOUT PANEL (Pose: pay.webp - sitting pointing down) ================= */}
+        <div className="kd-checkout-perch">
           {phase === "idle" && (
-            <form onSubmit={handleSubmit} noValidate>
-              <div className="kd-field-label">
-                <label htmlFor="kd-amount-input">Nominal pembayaran</label>
-                <span className="kd-tag is-mono is-rose">QRIS Dinamis</span>
-              </div>
+            <div className="kd-perch-pay" aria-hidden="true">
+              <span className="kd-perch-bubble">Isi nominal di bawah ya!</span>
+              <img src="/mascots/pay.webp" alt="" />
+            </div>
+          )}
 
-              <div className="kd-input-row">
-                <div className="kd-amount-shell">
-                  <span className="kd-amount-prefix">Rp</span>
-                  <input
-                    id="kd-amount-input"
-                    type="text"
-                    inputMode="numeric"
-                    autoComplete="off"
-                    className="kd-amount-input"
-                    placeholder="25.000"
-                    value={formatDots(rawDigits)}
-                    onChange={(e) => {
-                      setRawDigits(e.target.value.replace(/\D/g, "").slice(0, 8));
-                      setInputError("");
-                    }}
-                  />
-                  {rawDigits && (
-                    <button
-                      type="button"
-                      className="kd-clear-btn"
-                      onClick={() => {
-                        setRawDigits("");
+          <section id="bayar" className="kd-panel kd-checkout" aria-label="Formulir Pembayaran QRIS">
+            {phase === "idle" && (
+              <form onSubmit={handleSubmit} noValidate>
+                <div className="kd-field-label">
+                  <label htmlFor="kd-amount-input">Nominal pembayaran</label>
+                  <span className="kd-tag is-mono is-rose">QRIS Dinamis</span>
+                </div>
+
+                <div className="kd-input-row">
+                  <div className="kd-amount-shell">
+                    <span className="kd-amount-prefix">Rp</span>
+                    <input
+                      id="kd-amount-input"
+                      type="text"
+                      inputMode="numeric"
+                      autoComplete="off"
+                      className="kd-amount-input"
+                      placeholder="25.000"
+                      value={formatDots(rawDigits)}
+                      onChange={(e) => {
+                        setRawDigits(e.target.value.replace(/\D/g, "").slice(0, 8));
                         setInputError("");
                       }}
-                      aria-label="Hapus nominal"
+                    />
+                    {rawDigits && (
+                      <button
+                        type="button"
+                        className="kd-clear-btn"
+                        onClick={() => {
+                          setRawDigits("");
+                          setInputError("");
+                        }}
+                        aria-label="Hapus nominal"
+                      >
+                        ×
+                      </button>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    id="kd-submit-btn"
+                    className="kd-submit-btn"
+                    disabled={numericAmount < MIN_AMOUNT}
+                  >
+                    Buat kode QRIS →
+                  </button>
+                </div>
+
+                {inputError && (
+                  <div className="kd-error-inline" role="alert">
+                    {inputError}
+                  </div>
+                )}
+
+                <div className="kd-presets">
+                  {PRESETS.map((p) => (
+                    <button
+                      key={p.value}
+                      type="button"
+                      className={`kd-preset ${numericAmount === p.value ? "is-active" : ""}`}
+                      onClick={() => {
+                        setRawDigits(String(p.value));
+                        setInputError("");
+                      }}
                     >
-                      ×
+                      {p.label}
                     </button>
+                  ))}
+                </div>
+
+                <div className="kd-meta-row">
+                  <p className="kd-helper">
+                    Min. Rp 1.000 · Maks. Rp 10.000.000 · Tanpa biaya admin.
+                  </p>
+                  <button
+                    type="button"
+                    className="kd-note-toggle"
+                    onClick={() => setShowNote((v) => !v)}
+                  >
+                    {showNote ? "Sembunyikan catatan" : "+ Tambah catatan (opsional)"}
+                  </button>
+                </div>
+
+                {showNote && (
+                  <div className="kd-note-drawer">
+                    <div className="kd-mini-tags">
+                      {CATEGORIES.map((cat) => (
+                        <button
+                          key={cat}
+                          type="button"
+                          className={`kd-mini-tag ${selectedCat === cat ? "is-active" : ""}`}
+                          onClick={() => setSelectedCat(cat)}
+                        >
+                          {cat}
+                        </button>
+                      ))}
+                    </div>
+                    <input
+                      id="kd-note-input"
+                      type="text"
+                      className="input"
+                      placeholder="Contoh: donasi kopi, bayar bot, atau topup..."
+                      value={note}
+                      onChange={(e) => setNote(e.target.value)}
+                      maxLength={60}
+                    />
+                  </div>
+                )}
+              </form>
+            )}
+
+            {phase === "creating" && (
+              <div className="kd-loading">
+                <div className="kd-spinner" />
+                <h3>Menyiapkan kode QRIS...</h3>
+                <p>Membuat QRIS dinamis khusus untuk {formatRp(numericAmount)}.</p>
+              </div>
+            )}
+
+            {phase === "qr" && payData && (
+              <div className="kd-qr-layout">
+                <div className="kd-qr-box">
+                  {payData.qr_image ? (
+                    <img src={payData.qr_image} alt="Kode QRIS Kadokun" />
+                  ) : (
+                    <QRCodeSVG
+                      id="kd-qris-svg"
+                      value={payData.qr_string}
+                      size={224}
+                      level="M"
+                      includeMargin={true}
+                    />
+                  )}
+                  <span className="kd-qr-merchant">KADOKUN · GOPAY QRIS</span>
+                </div>
+
+                <div className="kd-qr-side">
+                  <div className={`kd-status-chip ${isUrgent ? "is-urgent" : ""}`}>
+                    <span className="kd-pulse-dot" />
+                    <span>
+                      Menunggu pembayaran · {mm}:{ss}
+                    </span>
+                  </div>
+
+                  <div className="kd-amount-summary">
+                    <div>
+                      <span className="kd-amount-summary-lbl">Total yang dibayar</span>
+                      <span className="kd-amount-summary-val">{formatRp(payData.amount)}</span>
+                    </div>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => handleCopy(String(payData.amount), "Nominal")}
+                    >
+                      Salin nominal
+                    </button>
+                  </div>
+
+                  <div className="kd-ref-row">
+                    <span>Ref: {payData.ref}</span>
+                    <button
+                      type="button"
+                      className="btn btn-sm"
+                      onClick={() => handleCopy(payData.ref, "Ref ID")}
+                    >
+                      Salin Ref
+                    </button>
+                  </div>
+
+                  {payData.note && (
+                    <p className="kd-helper">
+                      Catatan ({payData.tag}): <strong>{payData.note}</strong>
+                    </p>
+                  )}
+
+                  <div className="kd-qr-actions">
+                    <button type="button" className="btn btn-primary" onClick={handleDownloadQr}>
+                      Unduh QRIS PNG
+                    </button>
+                    <button
+                      type="button"
+                      className="btn"
+                      disabled={checking}
+                      onClick={() => checkStatus(payData, true)}
+                    >
+                      {checking ? "Mengecek..." : "Cek status"}
+                    </button>
+                    <button type="button" className="btn btn-danger" onClick={handleReset}>
+                      Ganti nominal
+                    </button>
+                  </div>
+
+                  <p className="kd-tip">
+                    <strong>Pakai 1 HP?</strong> Unduh QRIS PNG, buka GoPay / DANA / OVO / m-banking, lalu pilih gambarnya lewat ikon Galeri di menu Scan QR.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {phase === "paid" && payData && (
+              <div className="kd-paid">
+                <img
+                  src="/mascots/paid.webp"
+                  alt="Kadokun merayakan pembayaran lunas"
+                  className="kd-paid-3d"
+                />
+                <span className="kd-paid-badge">✓ LUNAS</span>
+                <h3>Pembayaran Berhasil!</h3>
+
+                <div className="kd-receipt-list">
+                  <div className="kd-receipt-row">
+                    <span>Total diterima</span>
+                    <strong>{formatRp(payData.amount)}</strong>
+                  </div>
+                  <div className="kd-receipt-row">
+                    <span>Referensi</span>
+                    <strong>{payData.ref}</strong>
+                  </div>
+                  <div className="kd-receipt-row">
+                    <span>Waktu</span>
+                    <strong>{paidResult?.time || "Baru saja"}</strong>
+                  </div>
+                  <div className="kd-receipt-row">
+                    <span>Kategori</span>
+                    <strong>{payData.tag}</strong>
+                  </div>
+                  {payData.note && (
+                    <div className="kd-receipt-row">
+                      <span>Catatan</span>
+                      <strong>{payData.note}</strong>
+                    </div>
                   )}
                 </div>
 
-                <button
-                  type="submit"
-                  id="kd-submit-btn"
-                  className="kd-submit-btn"
-                  disabled={numericAmount < MIN_AMOUNT}
-                >
-                  Buat kode QRIS →
+                <div className="kd-qr-actions" style={{ justifyContent: "center" }}>
+                  <button type="button" className="btn btn-primary" onClick={handleDownloadReceipt}>
+                    Unduh struk PNG
+                  </button>
+                  <button type="button" className="btn" onClick={handleReset}>
+                    Buat pembayaran baru
+                  </button>
+                </div>
+              </div>
+            )}
+
+            {phase === "error" && (
+              <div className="kd-loading">
+                <img
+                  src="/mascots/faq.webp"
+                  alt=""
+                  style={{ width: 96, height: 96, objectFit: "contain" }}
+                />
+                <h3>Oops, ada kendala</h3>
+                <p>{errorMsg || "Gagal memproses QRIS. Silakan coba lagi."}</p>
+                <button type="button" className="btn btn-primary" onClick={handleReset}>
+                  Coba lagi
                 </button>
               </div>
+            )}
+          </section>
+        </div>
 
-              {inputError && (
-                <div className="kd-error-inline" role="alert">
-                  {inputError}
-                </div>
-              )}
-
-              <div className="kd-presets">
-                {PRESETS.map((p) => (
-                  <button
-                    key={p.value}
-                    type="button"
-                    className={`kd-preset ${numericAmount === p.value ? "is-active" : ""}`}
-                    onClick={() => {
-                      setRawDigits(String(p.value));
-                      setInputError("");
-                    }}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-
-              <div className="kd-meta-row">
-                <p className="kd-helper">
-                  Min. Rp 1.000 · Maks. Rp 10.000.000 · Tanpa biaya admin.
-                </p>
-                <button
-                  type="button"
-                  className="kd-note-toggle"
-                  onClick={() => setShowNote((v) => !v)}
-                >
-                  {showNote ? "Sembunyikan catatan" : "+ Tambah catatan (opsional)"}
-                </button>
-              </div>
-
-              {showNote && (
-                <div className="kd-note-drawer">
-                  <div className="kd-mini-tags">
-                    {CATEGORIES.map((cat) => (
-                      <button
-                        key={cat}
-                        type="button"
-                        className={`kd-mini-tag ${selectedCat === cat ? "is-active" : ""}`}
-                        onClick={() => setSelectedCat(cat)}
-                      >
-                        {cat}
-                      </button>
-                    ))}
-                  </div>
-                  <input
-                    id="kd-note-input"
-                    type="text"
-                    className="input"
-                    placeholder="Contoh: donasi kopi, bayar bot, atau topup..."
-                    value={note}
-                    onChange={(e) => setNote(e.target.value)}
-                    maxLength={60}
-                  />
-                </div>
-              )}
-            </form>
-          )}
-
-          {phase === "creating" && (
-            <div className="kd-loading">
-              <div className="kd-spinner" />
-              <h3>Menyiapkan kode QRIS...</h3>
-              <p>Membuat QRIS dinamis khusus untuk {formatRp(numericAmount)}.</p>
-            </div>
-          )}
-
-          {phase === "qr" && payData && (
-            <div className="kd-qr-layout">
-              <div className="kd-qr-box">
-                {payData.qr_image ? (
-                  <img src={payData.qr_image} alt="Kode QRIS Kadokun" />
-                ) : (
-                  <QRCodeSVG
-                    id="kd-qris-svg"
-                    value={payData.qr_string}
-                    size={224}
-                    level="M"
-                    includeMargin={true}
-                  />
-                )}
-                <span className="kd-qr-merchant">KADOKUN · GOPAY QRIS</span>
-              </div>
-
-              <div className="kd-qr-side">
-                <div className={`kd-status-chip ${isUrgent ? "is-urgent" : ""}`}>
-                  <span className="kd-pulse-dot" />
-                  <span>
-                    Menunggu pembayaran · {mm}:{ss}
-                  </span>
-                </div>
-
-                <div className="kd-amount-summary">
-                  <div>
-                    <span className="kd-amount-summary-lbl">Total yang dibayar</span>
-                    <span className="kd-amount-summary-val">{formatRp(payData.amount)}</span>
-                  </div>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() => handleCopy(String(payData.amount), "Nominal")}
-                  >
-                    Salin nominal
-                  </button>
-                </div>
-
-                <div className="kd-ref-row">
-                  <span>Ref: {payData.ref}</span>
-                  <button
-                    type="button"
-                    className="btn btn-sm"
-                    onClick={() => handleCopy(payData.ref, "Ref ID")}
-                  >
-                    Salin Ref
-                  </button>
-                </div>
-
-                {payData.note && (
-                  <p className="kd-helper">
-                    Catatan ({payData.tag}): <strong>{payData.note}</strong>
-                  </p>
-                )}
-
-                <div className="kd-qr-actions">
-                  <button type="button" className="btn btn-primary" onClick={handleDownloadQr}>
-                    Unduh QRIS PNG
-                  </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={checking}
-                    onClick={() => checkStatus(payData, true)}
-                  >
-                    {checking ? "Mengecek..." : "Cek status"}
-                  </button>
-                  <button type="button" className="btn btn-danger" onClick={handleReset}>
-                    Ganti nominal
-                  </button>
-                </div>
-
-                <p className="kd-tip">
-                  <strong>Pakai 1 HP?</strong> Unduh QRIS PNG, buka GoPay / DANA / OVO / m-banking, lalu pilih gambarnya lewat ikon Galeri di menu Scan QR.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {phase === "paid" && payData && (
-            <div className="kd-paid">
-              <img src="/mascot-avatar.jpg" alt="Kadokun senang" className="kd-paid-avatar" />
-              <span className="kd-paid-badge">✓ LUNAS</span>
-              <h3>Pembayaran Berhasil!</h3>
-
-              <div className="kd-receipt-list">
-                <div className="kd-receipt-row">
-                  <span>Total diterima</span>
-                  <strong>{formatRp(payData.amount)}</strong>
-                </div>
-                <div className="kd-receipt-row">
-                  <span>Referensi</span>
-                  <strong>{payData.ref}</strong>
-                </div>
-                <div className="kd-receipt-row">
-                  <span>Waktu</span>
-                  <strong>{paidResult?.time || "Baru saja"}</strong>
-                </div>
-                <div className="kd-receipt-row">
-                  <span>Kategori</span>
-                  <strong>{payData.tag}</strong>
-                </div>
-                {payData.note && (
-                  <div className="kd-receipt-row">
-                    <span>Catatan</span>
-                    <strong>{payData.note}</strong>
-                  </div>
-                )}
-              </div>
-
-              <div className="kd-qr-actions" style={{ justifyContent: "center" }}>
-                <button type="button" className="btn btn-primary" onClick={handleDownloadReceipt}>
-                  Unduh struk PNG
-                </button>
-                <button type="button" className="btn" onClick={handleReset}>
-                  Buat pembayaran baru
-                </button>
-              </div>
-            </div>
-          )}
-
-          {phase === "error" && (
-            <div className="kd-loading">
-              <h3>Oops, ada kendala</h3>
-              <p>{errorMsg || "Gagal memproses QRIS. Silakan coba lagi."}</p>
-              <button type="button" className="btn btn-primary" onClick={handleReset}>
-                Coba lagi
-              </button>
-            </div>
-          )}
-        </section>
-
-        {/* Session history (only shown when user has transactions in this browser) */}
+        {/* Session history */}
         {history.length > 0 && (
           <section className="kd-panel kd-history" aria-label="Riwayat transaksi perangkat ini">
             <div className="kd-history-head">
@@ -719,14 +759,18 @@ export default function KadokunPaymentPage() {
           </section>
         )}
 
-        {/* ================= CARA BAYAR (3 CLEAN STEPS) ================= */}
+        {/* ================= STEP 03: CARA BAYAR (Pose: scan.webp - scanning phone) ================= */}
         <section id="cara" className="kd-section">
           <div className="kd-sec-head">
             <div className="kd-sec-title-group">
               <span className="kd-tag is-solid">Cara bayar</span>
               <h2 className="kd-sec-title">Tiga langkah, tanpa ribet.</h2>
             </div>
-            <img src="/mascot-avatar.jpg" alt="" className="kd-mini-mascot" aria-hidden="true" />
+            <img
+              src="/mascots/scan.webp"
+              alt="Maskot 3D memindai QRIS"
+              className="kd-sec-mascot-3d"
+            />
           </div>
 
           <div className="kd-steps">
@@ -740,13 +784,18 @@ export default function KadokunPaymentPage() {
           </div>
         </section>
 
-        {/* ================= METODE PEMBAYARAN ================= */}
+        {/* ================= STEP 04: METODE (Pose: wallet.webp - presenting payment cards) ================= */}
         <section id="metode" className="kd-section">
           <div className="kd-sec-head">
             <div className="kd-sec-title-group">
               <span className="kd-tag is-rose">Metode</span>
               <h2 className="kd-sec-title">Bisa bayar pakai apa saja.</h2>
             </div>
+            <img
+              src="/mascots/wallet.webp"
+              alt="Maskot 3D membawa kartu pembayaran"
+              className="kd-sec-mascot-3d"
+            />
           </div>
 
           <div className="kd-tabs" role="tablist" aria-label="Filter metode pembayaran">
@@ -778,14 +827,18 @@ export default function KadokunPaymentPage() {
           </div>
         </section>
 
-        {/* ================= FAQ ACCORDION ================= */}
+        {/* ================= STEP 05: FAQ (Pose: faq.webp - curious thinking ?) ================= */}
         <section id="faq" className="kd-section">
           <div className="kd-sec-head">
             <div className="kd-sec-title-group">
               <span className="kd-tag is-solid">FAQ</span>
               <h2 className="kd-sec-title">Pertanyaan umum</h2>
             </div>
-            <img src="/mascot-avatar.jpg" alt="" className="kd-mini-mascot" aria-hidden="true" />
+            <img
+              src="/mascots/faq.webp"
+              alt="Maskot 3D bertanya"
+              className="kd-sec-mascot-3d"
+            />
           </div>
 
           <div className="kd-faq-list">
@@ -818,6 +871,7 @@ export default function KadokunPaymentPage() {
         </section>
       </main>
 
+      <MascotGuide phase={phase} />
       <SiteFooter />
     </div>
   );

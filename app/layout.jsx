@@ -1,5 +1,6 @@
 import "@/styles/globals.css";
 import "@/styles/kadokun.css";
+import "@/styles/mascot3d.css";
 import { ToastProvider } from "@/components/Toast";
 import { SITE, THEME_STORAGE } from "@/lib/site";
 
@@ -25,13 +26,13 @@ export const metadata = {
   manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.svg?v=3", type: "image/svg+xml" },
-      { url: "/favicon.ico?v=3", sizes: "any" },
-      { url: "/favicon-32x32.png?v=3", sizes: "32x32", type: "image/png" },
-      { url: "/favicon-16x16.png?v=3", sizes: "16x16", type: "image/png" }
+      { url: "/favicon.svg?v=4", type: "image/svg+xml" },
+      { url: "/favicon.ico?v=4", sizes: "any" },
+      { url: "/favicon-32x32.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-16x16.png?v=4", sizes: "16x16", type: "image/png" }
     ],
-    shortcut: ["/favicon.ico?v=3"],
-    apple: [{ url: "/apple-touch-icon.png?v=3", sizes: "180x180", type: "image/png" }]
+    shortcut: ["/favicon.ico?v=4"],
+    apple: [{ url: "/apple-touch-icon.png?v=4", sizes: "180x180", type: "image/png" }]
   },
   openGraph: {
     type: "website",
@@ -39,14 +40,14 @@ export const metadata = {
     siteName: "Kadokun · kadokunn.com",
     title: TITLE,
     description:
-      "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — terverifikasi otomatis & struk PNG siap simpan.",
+      "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — dipandu maskot 3D & struk PNG siap simpan.",
     url: SITE.url,
     images: [
       {
-        url: "/og-image.png?v=3",
+        url: "/og-image.png?v=4",
         width: 1200,
         height: 630,
-        alt: "Kadokun — Bayar lewat QRIS, sekali scan."
+        alt: "Kadokun — Bayar QRIS, sekali scan."
       }
     ]
   },
@@ -55,7 +56,7 @@ export const metadata = {
     title: TITLE,
     description:
       "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — terverifikasi otomatis.",
-    images: ["/og-image.png?v=3"]
+    images: ["/og-image.png?v=4"]
   }
 };
 
@@ -69,7 +70,6 @@ export const viewport = {
   ]
 };
 
-// Prevent flash of wrong theme before React hydration
 const themeBootScript = `(function(){try{var s=localStorage.getItem(${JSON.stringify(THEME_STORAGE)});var d=s?s==='dark':window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}})();`;
 
 export default function RootLayout({ children }) {

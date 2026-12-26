@@ -20,15 +20,13 @@ export default function NotFound() {
           }}
         >
           <img
-            src="/mascot-avatar.jpg"
+            src="/mascots/faq.webp"
             alt="Kadokun bingung"
             style={{
-              width: 84,
-              height: 84,
-              borderRadius: 22,
-              border: "2.5px solid var(--border)",
-              boxShadow: "3px 3px 0 var(--shadow-color)",
-              objectFit: "cover"
+              width: 132,
+              height: 132,
+              objectFit: "contain",
+              filter: "drop-shadow(0 12px 16px rgba(25,22,21,0.2))"
             }}
           />
           <span className="kd-tag is-mono is-rose">404</span>
