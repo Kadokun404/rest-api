@@ -308,6 +308,13 @@ html.dark .kd-walker-shadow {
   font-size: 19px;
 }
 
+.kd-w-particle.is-zzz {
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: 16px;
+  font-weight: 800;
+}
+
 .kd-w-particle.is-anger {
   color: #e11d48;
   font-size: 22px;

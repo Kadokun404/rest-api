@@ -8,57 +8,184 @@ const STOPS = [
   {
     id: "hero",
     label: "Mulai",
-    msg: "Coba seret & lempar aku! ✨",
-    idleBehavior: "wave",
     nextId: "bayar",
     nextLabel: "Turun ke Bayar ↓"
   },
   {
     id: "bayar",
     label: "Bayar",
-    msg: "Isi nominal & buat QRIS di sini ya~",
-    idleBehavior: "sit",
     nextId: "cara",
     nextLabel: "Turun ke Cara ↓"
   },
   {
     id: "cara",
     label: "Cara",
-    msg: "3 langkah gampang sampai lunas ♪",
-    idleBehavior: "wave",
     nextId: "metode",
     nextLabel: "Turun ke Metode ↓"
   },
   {
     id: "metode",
     label: "Metode",
-    msg: "GoPay, DANA, OVO & semua bank bisa!",
-    idleBehavior: "walk",
     nextId: "faq",
     nextLabel: "Turun ke FAQ ↓"
   },
   {
     id: "faq",
     label: "FAQ",
-    msg: "Bingung? Cek pertanyaan di bawah!",
-    idleBehavior: "think",
     nextId: "bayar",
     nextLabel: "Balik ke Bayar ↑"
   }
 ];
 
-const POKE_LINES = [
-  "Hehe! Geli tau~",
-  "Seret aku ke kartu lain dong! ✨",
-  "Weee! Mau main lempar-lemparan?",
-  "Halo! Ada yang bisa kubantu? ♪"
-];
+// Rich, non-repeating dialogue pools for every surface, action & emotion!
+const LINES = {
+  intro: [
+    "Hai~ aku bisa diseret & duduk di tombol mana aja!",
+    "Coba tarik aku ke atas tombol Mulai bayar deh ✨",
+    "Santai aja, aku nemenin kamu dari sini ya."
+  ],
+  button: [
+    "Wah, tombol ini empuk buat duduk~",
+    "Eits, aku nongkrong di atas tombol dulu ya!",
+    "Awas jangan kepencet pas aku duduk di sini hehe.",
+    "Posisi paling strategis di atas tombol ✨",
+    "Duduk di sini adem juga ternyata."
+  ],
+  input: [
+    "Nongkrong di atas kolom nominal ah~",
+    "Mau isi berapa nih hari ini?",
+    "Tenang, nggak aku pencet angka nol-nya kok!",
+    "Kotak input-nya rata, enak buat jalan-jalan."
+  ],
+  preset: [
+    "Pilihan nominalnya rapi banget!",
+    "Duduk di atas chip nominal~",
+    "Pasti cepet kalau klik yang ini ya.",
+    "Hup! Pas banget ukurannya buat aku."
+  ],
+  chip: [
+    "Chip bank & e-wallet ini nyaman banget!",
+    "Semua QRIS tinggal sekali scan ♪",
+    "Aku nyempil duduk di sini bentar ya.",
+    "Lagi santai di atas daftar metode~"
+  ],
+  step: [
+    "Langkah gampang, nggak bikin ribet!",
+    "Nongkrong di atas kartu langkah dulu~",
+    "Tinggal ikutin 01 → 02 → 03 aja.",
+    "Kartu ini pas banget buat rebahan eh duduk!"
+  ],
+  bayar: [
+    "Tepi panel QRIS ini paling pas buat duduk.",
+    "Silakan isi nominalnya pelan-pelan ya~",
+    "Status nanti dicek otomatis kok, santai.",
+    "Kalau udah siap tinggal klik Buat kode QRIS!"
+  ],
+  metode: [
+    "Banyak pilihan e-wallet & bank di sini.",
+    "Jalan-jalan di atas daftar metode~",
+    "Favorit kamu pakai GoPay, DANA, atau m-banking?"
+  ],
+  faq: [
+    "Kalau ada yang bingung, buka aja pertanyaannya!",
+    "Garis akordeon FAQ enak buat duduk nih.",
+    "Klik tanda + kalau mau lihat jawabannya ya."
+  ],
+  footer: [
+    "Udah sampai paling bawah nih!",
+    "Duduk santai di garis footer~",
+    "Kalau butuh bantuan ada kontak di bawah ya."
+  ],
+  hero: [
+    "Balik lagi ke atas~",
+    "Pemandangan dari atas sini lega banget.",
+    "Aku diem di sini aja ya kalau nggak dipanggil."
+  ],
+  umbrella: [
+    "Weee~ buka payung dulu biar mulus! ☂️",
+    "Melayang pelan... kayak daun jatuh~",
+    "Untung selalu bawa payung renda!",
+    "Tuuut! Anginnya sepoi-sepoi ☂️"
+  ],
+  hardLand: [
+    "Aduh! Pelan-pelan dong lemparnya >.<",
+    "Hap! Hampir aja nyungsep!",
+    "Buset, kenceng banget mendaratnya!",
+    "Uff! Pantulan yang mantap~"
+  ],
+  softLand: [
+    "Hap! Mendarat manis~",
+    "Nah, pas banget di sini.",
+    "Enak nih tempatnya, betah duduk.",
+    "Asik, pindah spot baru!"
+  ],
+  drag: [
+    "Ehhh mau dibawa ke mana??",
+    "Weee! Taruh di atas tombol dong!",
+    "Ketinggian nih, jangan dilempar jauh-jauh~",
+    "Hiii! Kaki ku goyang-goyang!"
+  ],
+  poke: [
+    "Hehe, geli tau dicolek~",
+    "Iya iya, ada apa? 😊",
+    "Psst, aku juga bisa ngantuk kalau didiemin!",
+    "Muter dikit biar nggak kaku!",
+    "Coba tarik aku ke atas chip bank deh.",
+    "Heh, kaget aku!"
+  ],
+  pokeWink: [
+    "Hihihi, hai! 😉",
+    "Siap bantu kapan aja~",
+    "Semangat ya hari ini!"
+  ],
+  pokeShy: [
+    "I-iya? Jangan dilihatin terus dong...",
+    "Aduh jadi malu nih~",
+    "Hehe makasih udah disapa!"
+  ],
+  sleep: [
+    "Zzz... ngantuk dikit...",
+    "Hoaaam... tidur siang bentar ya...",
+    "Zzz... mimpi donat pink..."
+  ],
+  stretch: [
+    "Huuff... pegel juga duduk terus.",
+    "Hoaaam... ngulet dulu biar seger!",
+    "Renggangin badan bentar~"
+  ],
+  dizzy: [
+    "Aduh... kepalaku muter-muter... 💫",
+    "Kok langitnya ikut muter sih... 💫",
+    "Bentar bentar... mataku jadi @ @ nih..."
+  ],
+  dizzyRecover: [
+    "Huff... akhirnya berhenti muter.",
+    "Lumayan enakan deh, pelan-pelan ya~",
+    "Oke, fokus lagi... fuh!"
+  ],
+  calmDown: [
+    "Hmph... lain kali jangan ngebut ya!",
+    "Oke aku maafin... tapi pelan-pelan!",
+    "Ya udah aku balik duduk lagi nih."
+  ],
+  peekFocus: [
+    "Mmm~ mau bayar berapa nih?",
+    "Ngintip dikit ah angkanya 👀",
+    "Tulis nominalnya pelan-pelan aja."
+  ]
+};
 
-const LAND_LINES = [
-  "Hap! Mendarat mulus~",
-  "Asik! Lagi dong!",
-  "Uff, untung ada payung! ☂️"
-];
+const lastPicked = {};
+function pickLine(key) {
+  const pool = LINES[key] || LINES.softLand;
+  if (pool.length <= 1) return pool[0];
+  let idx = Math.floor(Math.random() * pool.length);
+  if (pool[idx] === lastPicked[key]) {
+    idx = (idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length;
+  }
+  lastPicked[key] = pool[idx];
+  return pool[idx];
+}
 
 function lerpAngle(a, b, t) {
   let diff = ((b - a + Math.PI) % (Math.PI * 2)) - Math.PI;
@@ -76,7 +203,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
   const hideBubbleTimerRef = useRef(null);
 
   const [uiStopIdx, setUiStopIdx] = useState(0);
-  const [bubbleText, setBubbleText] = useState(STOPS[0].msg);
+  const [bubbleText, setBubbleText] = useState(LINES.intro[0]);
   const [bubbleMood, setBubbleMood] = useState("normal"); // normal | dizzy | angry
   const [bubbleSide, setBubbleSide] = useState("left");
   const [showBubble, setShowBubble] = useState(true);
@@ -86,7 +213,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
   const simRef = useRef(null);
 
-  function flashBubble(text, mood = "normal", autoHideMs = 4600) {
+  function flashBubble(text, mood = "normal", autoHideMs = 4200) {
     if (hideBubbleTimerRef.current) {
       clearTimeout(hideBubbleTimerRef.current);
       hideBubbleTimerRef.current = null;
@@ -105,16 +232,16 @@ export default function MascotWalker3D({ phase = "idle" }) {
     phaseRef.current = phase;
     if (angryScreen) return;
     if (phase === "qr") {
-      flashBubble("QRIS siap! Scan pakai GoPay, DANA, OVO, atau bank ♪", "normal", 6000);
+      flashBubble("QRIS siap! Tinggal scan pakai e-wallet atau bank ♪", "normal", 5500);
       setUiStopIdx(1);
       simRef.current?.jumpToStop?.(1, true);
     } else if (phase === "paid") {
-      flashBubble("Yeay, pembayaran lunas! Unduh struk PNG-nya ♡", "normal", 0);
+      flashBubble("Yeay, lunas! Unduh struk PNG-nya ♡", "normal", 0);
       setUiStopIdx(1);
       simRef.current?.jumpToStop?.(1, true);
       simRef.current?.spawnBurst?.("heart", 10);
     } else if (phase === "creating") {
-      flashBubble("Sebentar ya, lagi nyiapin kode QRIS...", "normal", 4000);
+      flashBubble("Sebentar ya, lagi nyiapin kode QRIS...", "normal", 3800);
     }
   }, [phase, angryScreen]);
 
@@ -176,11 +303,13 @@ export default function MascotWalker3D({ phase = "idle" }) {
     }
 
     // ---------------------------------------------------------------------
-    // 2. Real DOM Platform Collector (Hero pad, Bayar, Cara 01/02/03, Metode, FAQ!)
+    // 2. Real DOM Platform Collector — EVERY box, button, chip, input & horizontal line!
     // ---------------------------------------------------------------------
     function getPageRect() {
       const pageEl = document.querySelector(".kd-page");
-      return pageEl ? pageEl.getBoundingClientRect() : { top: 0, left: 0, height: document.documentElement.scrollHeight, width: window.innerWidth };
+      return pageEl
+        ? pageEl.getBoundingClientRect()
+        : { top: 0, left: 0, height: document.documentElement.scrollHeight, width: window.innerWidth };
     }
 
     function getLedgeForStop(idx) {
@@ -200,7 +329,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
             );
 
       if (!el) {
-        return { minX: 40, maxX: 280, y: 260, homeX: 160, stopIdx: idx, el: null };
+        return { minX: 40, maxX: 280, y: 260, homeX: 160, stopIdx: idx, el: null, kind: "hero" };
       }
 
       const r = el.getBoundingClientRect();
@@ -216,7 +345,8 @@ export default function MascotWalker3D({ phase = "idle" }) {
           y: r.bottom - pageRect.top - 7,
           homeX: (leftX + rightX) / 2,
           stopIdx: 0,
-          el
+          el,
+          kind: "hero"
         };
       }
 
@@ -228,7 +358,8 @@ export default function MascotWalker3D({ phase = "idle" }) {
         y: topY + 2,
         homeX: Math.max(minX, Math.min(maxX, rightX - 96)),
         stopIdx: idx,
-        el
+        el,
+        kind: stop.id
       };
     }
 
@@ -236,61 +367,68 @@ export default function MascotWalker3D({ phase = "idle" }) {
       const pageRect = getPageRect();
       const out = [];
 
-      // Hero landing pad
-      const heroPad = document.getElementById("hero-mascot-anchor");
-      if (heroPad) {
-        const r = heroPad.getBoundingClientRect();
+      const pushEl = (el, stopIdx, kind, isHero = false) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        if (r.width < 46 || r.height < 14) return;
+        const left = r.left - pageRect.left;
+        const right = r.right - pageRect.left;
+        const narrow = r.width < 110;
+        const pad = narrow ? r.width * 0.42 : Math.min(24, r.width * 0.08);
         out.push({
-          el: heroPad,
-          stopIdx: 0,
-          left: r.left - pageRect.left,
-          right: r.right - pageRect.left,
-          minX: r.left - pageRect.left + 16,
-          maxX: Math.max(r.left - pageRect.left + 20, r.right - pageRect.left - 16),
-          y: r.bottom - pageRect.top - 7
+          el,
+          stopIdx,
+          kind,
+          width: r.width,
+          left,
+          right,
+          minX: narrow ? (left + right) / 2 - 4 : left + pad,
+          maxX: narrow ? (left + right) / 2 + 4 : Math.max(left + pad + 8, right - pad),
+          y: isHero ? r.bottom - pageRect.top - 7 : r.top - pageRect.top + 2
         });
-      }
+      };
 
-      // Every playable rounded card: #bayar, individual .kd-step (01/02/03), #metode-panel, and every .kd-faq-item!
+      // Hero stage pad
+      pushEl(document.getElementById("hero-mascot-anchor"), 0, "hero", true);
+
+      // Every playable box, button, chip, input, card & horizontal line on the page!
       const selectors = [
-        { sel: "#bayar", stopIdx: 1 },
-        { sel: ".kd-step", stopIdx: 2 },
-        { sel: "#metode-panel", stopIdx: 3 },
-        { sel: ".kd-faq-item", stopIdx: 4 }
+        { sel: ".kd-hero .btn", stopIdx: 0, kind: "button" },
+        { sel: "#kd-submit-btn", stopIdx: 1, kind: "button" },
+        { sel: ".kd-amount-shell", stopIdx: 1, kind: "input" },
+        { sel: ".kd-preset", stopIdx: 1, kind: "preset" },
+        { sel: ".kd-tab", stopIdx: 3, kind: "button" },
+        { sel: ".kd-channel-chip", stopIdx: 3, kind: "chip" },
+        { sel: ".kd-tag", stopIdx: 2, kind: "chip" },
+        { sel: "#bayar", stopIdx: 1, kind: "bayar" },
+        { sel: ".kd-step", stopIdx: 2, kind: "step" },
+        { sel: "#metode-panel", stopIdx: 3, kind: "metode" },
+        { sel: ".kd-history", stopIdx: 1, kind: "bayar" },
+        { sel: ".kd-faq-item", stopIdx: 4, kind: "faq" },
+        { sel: ".kd-footer", stopIdx: 4, kind: "footer" }
       ];
 
-      for (const { sel, stopIdx } of selectors) {
-        document.querySelectorAll(sel).forEach((el) => {
-          const r = el.getBoundingClientRect();
-          if (r.width < 40 || r.height < 20) return;
-          const left = r.left - pageRect.left;
-          const right = r.right - pageRect.left;
-          const pad = Math.min(28, r.width * 0.08);
-          out.push({
-            el,
-            stopIdx,
-            left,
-            right,
-            minX: left + pad,
-            maxX: Math.max(left + pad + 10, right - pad),
-            y: r.top - pageRect.top + 2
-          });
-        });
+      for (const { sel, stopIdx, kind } of selectors) {
+        document.querySelectorAll(sel).forEach((el) => pushEl(el, stopIdx, kind, false));
       }
 
-      // Fallback floor at bottom of page (just above footer)
-      const footer = document.querySelector(".kd-footer");
-      const floorY = footer
-        ? footer.getBoundingClientRect().top - pageRect.top - 2
-        : document.documentElement.scrollHeight - 60;
+      // Sort by top edge ascending, preferring smaller elevated props (buttons/chips/inputs) first!
+      out.sort((a, b) => {
+        if (Math.abs(a.y - b.y) > 8) return a.y - b.y;
+        return a.width - b.width;
+      });
+
+      // Fallback bottom floor line
       out.push({
         el: null,
         stopIdx: 4,
+        kind: "footer",
+        width: window.innerWidth,
         left: 0,
         right: window.innerWidth,
         minX: 36,
         maxX: Math.max(48, window.innerWidth - 36),
-        y: floorY
+        y: document.documentElement.scrollHeight - 28
       });
 
       return out;
@@ -301,34 +439,35 @@ export default function MascotWalker3D({ phase = "idle" }) {
       if (!layer) return;
       for (let i = 0; i < count; i += 1) {
         const p = document.createElement("span");
-        const isGlyph = kind === "heart" || kind === "star" || kind === "anger" || kind === "sparkle";
-        p.className = `kd-w-particle ${isGlyph ? "is-heart" : ""} ${kind === "star" ? "is-star" : ""} ${kind === "anger" ? "is-anger" : ""} ${kind === "sparkle" ? "is-sparkle" : ""}`;
+        const isGlyph =
+          kind === "heart" || kind === "star" || kind === "anger" || kind === "sparkle" || kind === "zzz";
+        p.className = `kd-w-particle ${isGlyph ? "is-heart" : ""} ${kind === "star" ? "is-star" : ""} ${kind === "anger" ? "is-anger" : ""} ${kind === "sparkle" ? "is-sparkle" : ""} ${kind === "zzz" ? "is-zzz" : ""}`;
         if (kind === "heart") p.textContent = i % 2 === 0 ? "♡" : "♪";
         if (kind === "star") p.textContent = i % 2 === 0 ? "★" : "✦";
         if (kind === "anger") p.textContent = i % 2 === 0 ? "💢" : "★";
         if (kind === "sparkle") p.textContent = i % 2 === 0 ? "✨" : "♡";
+        if (kind === "zzz") p.textContent = i === 0 ? "z" : "Z";
         const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.55;
-        const dist = isGlyph ? 34 + Math.random() * 52 : 18 + Math.random() * 28;
-        const dx = Math.cos(angle) * dist;
-        const dy = isGlyph ? -26 - Math.random() * 48 : -10 - Math.random() * 22;
-        p.style.left = `${cx}px`;
-        p.style.top = `${cy - (isGlyph ? 64 : 6)}px`;
+        const dist = kind === "zzz" ? 16 : isGlyph ? 34 + Math.random() * 52 : 18 + Math.random() * 28;
+        const dx = kind === "zzz" ? 18 + Math.random() * 14 : Math.cos(angle) * dist;
+        const dy = kind === "zzz" ? -34 - Math.random() * 20 : isGlyph ? -26 - Math.random() * 48 : -10 - Math.random() * 22;
+        p.style.left = `${cx + (kind === "zzz" ? 16 : 0)}px`;
+        p.style.top = `${cy - (kind === "zzz" ? 96 : isGlyph ? 64 : 6)}px`;
         p.style.setProperty("--dx", `${dx}px`);
         p.style.setProperty("--dy", `${dy}px`);
         layer.appendChild(p);
-        setTimeout(() => p.remove(), 860);
+        setTimeout(() => p.remove(), kind === "zzz" ? 1200 : 860);
       }
     }
 
     // ---------------------------------------------------------------------
-    // 3. Playable Physics Toy State (Drag, Throw, Bounce, Umbrella Glide, Look-At, Input Peek!)
+    // 3. Calm-by-default Expressive 3D Toy State
     // ---------------------------------------------------------------------
     const first = getLedgeForStop(0);
     const s = {
       stopIdx: 0,
       platformEl: first.el,
-      platformMinX: first.minX,
-      platformMaxX: first.maxX,
+      platformKind: "hero",
       x: first.homeX,
       y: first.y,
       vx: 0,
@@ -336,8 +475,12 @@ export default function MascotWalker3D({ phase = "idle" }) {
       targetX: first.homeX,
       rotY: 0,
       targetRotY: 0,
-      mode: "wave", // walk | jump | glide | drag | peek | wave | sit | think | cheer | dizzy | angry | idle
-      modeTimer: 2.8,
+      // Starts calm & resting — NO frantic waving spam!
+      mode: "idle",
+      modeTimer: 4.5,
+      lastCalmMode: "idle",
+      idleSince: performance.now(),
+      zzzTimer: 1.6,
       // Drag & throw physics
       dragging: false,
       dragMoved: false,
@@ -382,7 +525,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
       lookYaw: 0,
       lookPitch: 0,
       // Blink timer
-      blinkTimer: 2.6,
+      blinkTimer: 2.8,
       blinkActive: 0,
       // Scroll tracking
       lastCheckStop: 0,
@@ -393,21 +536,75 @@ export default function MascotWalker3D({ phase = "idle" }) {
       fastScrollTimes: []
     };
 
+    function markActive() {
+      s.idleSince = performance.now();
+    }
+
     function getActiveLedge() {
       if (s.platformEl && document.body.contains(s.platformEl)) {
         const pageRect = getPageRect();
         const r = s.platformEl.getBoundingClientRect();
         const isHero = s.platformEl.id === "hero-mascot-anchor";
-        const pad = isHero ? 16 : Math.min(34, r.width * 0.08);
+        const narrow = !isHero && r.width < 110;
         const left = r.left - pageRect.left;
         const right = r.right - pageRect.left;
+        const pad = isHero ? 16 : Math.min(28, r.width * 0.08);
         return {
-          minX: left + pad,
-          maxX: Math.max(left + pad + 10, right - pad),
-          y: isHero ? r.bottom - pageRect.top - 7 : r.top - pageRect.top + 2
+          minX: narrow ? (left + right) / 2 - 4 : left + pad,
+          maxX: narrow ? (left + right) / 2 + 4 : Math.max(left + pad + 8, right - pad),
+          y: isHero ? r.bottom - pageRect.top - 7 : r.top - pageRect.top + 2,
+          width: r.width
         };
       }
-      return getLedgeForStop(s.stopIdx);
+      const fallback = getLedgeForStop(s.stopIdx);
+      return { ...fallback, width: fallback.maxX - fallback.minX };
+    }
+
+    function pickNextCalmAction(ledgeWidth) {
+      const idleDuration = (performance.now() - s.idleSince) / 1000;
+
+      // If left untouched for a while (~16s+), gently doze off into cozy sleep!
+      if (idleDuration > 16) {
+        if (s.mode !== "sleep") {
+          s.mode = "sleep";
+          s.modeTimer = 6.5;
+          s.targetRotY = 0;
+          flashBubble(pickLine("sleep"), "normal", 3600);
+          return;
+        }
+        // Wake up gently with a cute stretch occasionally
+        if (Math.random() < 0.35) {
+          s.mode = "stretch";
+          s.modeTimer = 3.2;
+          s.lastCalmMode = "stretch";
+          flashBubble(pickLine("stretch"), "normal", 3000);
+          return;
+        }
+        s.modeTimer = 5.5;
+        return;
+      }
+
+      // Rich, calm & diverse pool (NO waving spam when idle!)
+      const narrow = ledgeWidth < 130;
+      const candidates = narrow
+        ? ["sit", "idle", "sit", "shy", "think", "wink", "stretch"]
+        : ["idle", "sit", "walk", "think", "stretch", "shy", "wink", "bounce", "twirl"];
+
+      const filtered = candidates.filter((m) => m !== s.lastCalmMode);
+      const next = filtered[Math.floor(Math.random() * filtered.length)] || "idle";
+      s.lastCalmMode = next;
+      s.mode = next;
+      s.targetRotY = next === "wink" ? 0.14 : (Math.random() - 0.5) * 0.16;
+
+      if (next === "idle") s.modeTimer = 4.2 + Math.random() * 2.5;
+      else if (next === "sit") s.modeTimer = 4.8 + Math.random() * 3.0;
+      else if (next === "stretch") {
+        s.modeTimer = 2.8;
+        if (Math.random() < 0.5) flashBubble(pickLine("stretch"), "normal", 2800);
+      } else if (next === "twirl") s.modeTimer = 1.9;
+      else if (next === "bounce") s.modeTimer = 2.0;
+      else if (next === "wink" || next === "shy") s.modeTimer = 2.4;
+      else s.modeTimer = 3.2 + Math.random() * 1.8;
     }
 
     function recordFallAndCheckDizzy(isHardFall) {
@@ -423,17 +620,19 @@ export default function MascotWalker3D({ phase = "idle" }) {
     }
 
     function triggerDizzy() {
+      markActive();
       s.fallTimes = [];
       s.dizzyTimer = 3.8;
       s.mode = "dizzy";
       s.targetRotY = 0;
       s.squash = 0.28;
-      flashBubble("Aduh... kepalaku muter-muter... 💫", "dizzy", 4100);
+      flashBubble(pickLine("dizzy"), "dizzy", 4100);
       spawnBurst("star", 8, s.x, s.y);
     }
 
     function triggerAngryScreen() {
       if (s.angryActive || performance.now() < s.angryCooldownUntil) return;
+      markActive();
       s.fastScrollTimes = [];
       s.angryActive = true;
       s.angryTimer = 6.2;
@@ -456,6 +655,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
     function calmDownFromAngry() {
       if (!s.angryActive) return;
+      markActive();
       s.angryActive = false;
       s.angryTimer = 0;
       s.angryCooldownUntil = performance.now() + 1200;
@@ -468,16 +668,17 @@ export default function MascotWalker3D({ phase = "idle" }) {
       s.lastCheckStop = targetStop;
       const ledge = getLedgeForStop(targetStop);
       s.platformEl = ledge.el;
+      s.platformKind = ledge.kind;
       s.x = ledge.homeX;
       s.y = ledge.y;
       s.vx = 0;
       s.vy = 0;
       s.targetX = ledge.homeX;
-      s.mode = STOPS[targetStop]?.idleBehavior || "wave";
-      s.modeTimer = 2.6;
+      s.mode = "shy";
+      s.modeTimer = 2.4;
       s.squash = 0.2;
       setUiStopIdx(targetStop);
-      flashBubble("Hmph... lain kali jangan ngebut ya!", "normal", 3600);
+      flashBubble(pickLine("calmDown"), "normal", 3600);
     }
 
     function jumpToStop(nextIdx, force = false) {
@@ -485,12 +686,14 @@ export default function MascotWalker3D({ phase = "idle" }) {
       const clamped = Math.max(0, Math.min(STOPS.length - 1, nextIdx));
       if (!force && clamped === s.stopIdx && !s.jumping && !s.falling) return;
 
+      markActive();
       const ledge = getLedgeForStop(clamped);
       const dropDist = ledge.y - s.y;
       const isDown = clamped > s.stopIdx || dropDist > 90;
 
       s.stopIdx = clamped;
       s.platformEl = ledge.el;
+      s.platformKind = ledge.kind;
       s.falling = false;
       s.vx = 0;
       s.vy = 0;
@@ -504,7 +707,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
       s.jumpEndX = destX;
       s.jumpEndY = ledge.y;
       s.jumpWasFall = isDown && Math.abs(dropDist) > 90;
-      s.usedUmbrella = dropDist > 210; // Pop open 3D pastel umbrella on tall drops!
+      s.usedUmbrella = dropDist > 210;
       const dist = Math.hypot(destX - s.x, dropDist);
       s.jumpDur = s.usedUmbrella
         ? Math.max(0.75, Math.min(1.25, 0.55 + dropDist / 850))
@@ -521,9 +724,9 @@ export default function MascotWalker3D({ phase = "idle" }) {
       setUiStopIdx(clamped);
       if (phaseRef.current === "idle") {
         flashBubble(
-          s.usedUmbrella ? "Weee~ pakai payung dulu! ☂️" : STOPS[clamped].msg,
+          s.usedUmbrella ? pickLine("umbrella") : pickLine(ledge.kind),
           "normal",
-          4200
+          4000
         );
       }
       setBubbleSide(destX > window.innerWidth * 0.52 ? "left" : "right");
@@ -558,6 +761,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
       e.preventDefault();
       e.stopPropagation();
+      markActive();
 
       const pageRect = getPageRect();
       const ptrX = e.clientX - pageRect.left;
@@ -592,10 +796,11 @@ export default function MascotWalker3D({ phase = "idle" }) {
       s.cursorY = e.clientY;
 
       if (!s.dragging) return;
+      markActive();
       const distMoved = Math.hypot(e.clientX - s.dragStartClientX, e.clientY - s.dragStartClientY);
       if (distMoved > 10 && !s.dragMoved) {
         s.dragMoved = true;
-        flashBubble("Weee! Mau ditaruh mana~?", "normal", 0);
+        flashBubble(pickLine("drag"), "normal", 0);
       }
 
       const pageRect = getPageRect();
@@ -620,22 +825,28 @@ export default function MascotWalker3D({ phase = "idle" }) {
       if (!s.dragging) return;
       s.dragging = false;
       setIsDragging(false);
+      markActive();
       try {
         hitEl.releasePointerCapture?.(e.pointerId);
       } catch {
         // Ignore
       }
 
-      // Quick tap (no drag) -> playful spin, hop & heart burst!
+      // Quick tap (no drag) -> diverse playful reactions (wink, shy, twirl, bounce, wave, stretch)!
       if (!s.dragMoved) {
-        if (hideBubbleTimerRef.current) clearTimeout(hideBubbleTimerRef.current);
-        s.spinTarget = Math.PI * 2;
         s.squash = 0.25;
-        s.mode = "cheer";
-        s.modeTimer = 1.6;
-        spawnBurst("heart", 7, s.x, s.y);
-        const line = POKE_LINES[Math.floor(Math.random() * POKE_LINES.length)];
-        flashBubble(line, "normal", 4200);
+        const pokeActions = ["wink", "shy", "twirl", "bounce", "stretch", "wave"];
+        const action = pokeActions[Math.floor(Math.random() * pokeActions.length)];
+        s.mode = action;
+        s.modeTimer = action === "twirl" ? 1.8 : 2.5;
+        s.lastCalmMode = action;
+        if (action === "twirl") s.spinTarget = 0;
+        else if (action === "wink") s.spinTarget = 0;
+        else s.spinTarget = action === "bounce" ? Math.PI * 2 : 0;
+
+        spawnBurst(action === "shy" || action === "wink" ? "heart" : "sparkle", 7, s.x, s.y);
+        const lineKey = action === "wink" ? "pokeWink" : action === "shy" ? "pokeShy" : "poke";
+        flashBubble(pickLine(lineKey), "normal", 3800);
         return;
       }
 
@@ -659,7 +870,6 @@ export default function MascotWalker3D({ phase = "idle" }) {
       s.fallStartY = s.y;
       s.usedUmbrella = false;
       s.mode = s.vy > 180 ? "jump" : "drag";
-      flashBubble("Aaaa~!", "normal", 1800);
     };
 
     hitEl.addEventListener("pointerdown", onPointerDown);
@@ -668,22 +878,27 @@ export default function MascotWalker3D({ phase = "idle" }) {
     window.addEventListener("pointercancel", onPointerUp);
 
     // ---------------------------------------------------------------------
-    // 5. React to Nominal Input Typing & Preset Chips (Playful like Keyra!)
+    // 5. React to Nominal Input Typing & Preset Chips
     // ---------------------------------------------------------------------
     const onFocusOrInput = (e) => {
       if (s.angryActive || s.dragging) return;
       const id = e.target?.id;
       if (id !== "kd-amount-input" && id !== "kd-note-input") return;
+      markActive();
 
       const bayar = document.getElementById("bayar");
       if (!bayar) return;
       const pageRect = getPageRect();
       const r = bayar.getBoundingClientRect();
-      const targetX = Math.max(r.left - pageRect.left + 64, Math.min(r.right - pageRect.left - 80, r.left - pageRect.left + r.width * 0.28));
+      const targetX = Math.max(
+        r.left - pageRect.left + 64,
+        Math.min(r.right - pageRect.left - 80, r.left - pageRect.left + r.width * 0.28)
+      );
 
       s.stopIdx = 1;
       s.lastCheckStop = 1;
       s.platformEl = bayar;
+      s.platformKind = "bayar";
       s.peekTimer = 3.2;
       if (Math.abs(s.y - (r.top - pageRect.top + 2)) > 40) {
         jumpToStop(1, true);
@@ -696,7 +911,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
         }
       }
       if (e.type === "focusin") {
-        flashBubble("Mmm~ mau bayar berapa nih?", "normal", 2800);
+        flashBubble(pickLine("peekFocus"), "normal", 2800);
       }
     };
 
@@ -704,12 +919,13 @@ export default function MascotWalker3D({ phase = "idle" }) {
       if (s.angryActive || s.dragging) return;
       const btn = e.target?.closest?.(".kd-preset");
       if (!btn) return;
+      markActive();
       s.squash = 0.24;
-      s.peekTimer = 2.0;
-      s.mode = "cheer";
-      s.modeTimer = 0.9;
+      s.peekTimer = 1.6;
+      s.mode = "bounce";
+      s.modeTimer = 1.2;
       spawnBurst("sparkle", 6, s.x, s.y);
-      flashBubble(`Sip! ${btn.textContent?.trim() || ""} ya ✨`, "normal", 2200);
+      flashBubble(`Sip, ${btn.textContent?.trim() || ""} ya! ✨`, "normal", 2200);
     };
 
     document.addEventListener("focusin", onFocusOrInput);
@@ -725,13 +941,18 @@ export default function MascotWalker3D({ phase = "idle" }) {
       const dy = curY - s.prevScrollY;
       const absDy = Math.abs(dy);
       const dt = Math.max(16, now - s.prevScrollT);
-      const vel = absDy / dt; // px / ms
+      const vel = absDy / dt;
 
       s.prevScrollY = curY;
       s.prevScrollT = now;
 
-      // Detect 2x fast scroll bursts within 4.5s -> fly up to screen yelling!
-      if (!s.angryActive && !s.dragging && now >= s.angryCooldownUntil && absDy >= 160 && (vel >= 1.75 || absDy >= 380)) {
+      if (
+        !s.angryActive &&
+        !s.dragging &&
+        now >= s.angryCooldownUntil &&
+        absDy >= 160 &&
+        (vel >= 1.75 || absDy >= 380)
+      ) {
         const dir = Math.sign(dy);
         const canCount =
           now - s.lastBurstT > 360 || (dir !== s.lastBurstDir && now - s.lastBurstT > 160);
@@ -776,6 +997,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
       calmDownFromAngry,
       getStopIdx: () => s.stopIdx,
       celebrateClick: () => {
+        markActive();
         s.spinTarget = Math.PI * 2;
         s.squash = 0.25;
         spawnBurst("heart", 7, s.x, s.y);
@@ -789,10 +1011,9 @@ export default function MascotWalker3D({ phase = "idle" }) {
     let lastTime = performance.now();
     let elapsed = 0;
 
-    // Auto-fade initial playful hint after 5.6s so UI stays airy like Keyra's!
     hideBubbleTimerRef.current = setTimeout(() => {
       setShowBubble(false);
-    }, 5600);
+    }, 5200);
 
     function tick(now) {
       rafId = requestAnimationFrame(tick);
@@ -800,13 +1021,22 @@ export default function MascotWalker3D({ phase = "idle" }) {
       lastTime = now;
       elapsed += dt;
 
-      // Auto-blink eyes
+      // Auto-blink eyes gently
       s.blinkTimer -= dt;
       if (s.blinkTimer <= 0) {
         s.blinkActive = 0.14;
-        s.blinkTimer = 2.6 + Math.random() * 2.2;
+        s.blinkTimer = 2.8 + Math.random() * 2.5;
       }
       if (s.blinkActive > 0) s.blinkActive -= dt;
+
+      // Subtle floating Zzz particles when napping
+      if (s.mode === "sleep") {
+        s.zzzTimer -= dt;
+        if (s.zzzTimer <= 0) {
+          s.zzzTimer = 1.65;
+          spawnBurst("zzz", 1, s.x, s.y);
+        }
+      }
 
       // Cursor head look-at math
       const pageRect = getPageRect();
@@ -819,9 +1049,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
       s.lookYaw += (desiredYaw - s.lookYaw) * Math.min(1, dt * 7);
       s.lookPitch += (desiredPitch - s.lookPitch) * Math.min(1, dt * 7);
 
-      // -------------------------------------------------------------------
-      // A. ANGRY SCREEN-BONK MODE (zoomed right in front of viewport glass!)
-      // -------------------------------------------------------------------
+      // A. ANGRY SCREEN-BONK MODE
       if (s.angryActive) {
         s.angryTimer -= dt;
         if (s.angryImpact > 0) s.angryImpact = Math.max(0, s.angryImpact - dt);
@@ -854,7 +1082,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
       rig.root.position.set(0, 0, 0);
 
-      // Pull camera out slightly when pastel lace umbrella opens so canopy never clips!
+      // Pull camera out slightly when pastel lace umbrella opens
       const isGliding = s.mode === "glide";
       const goalCamZ = isGliding ? 6.55 : 4.95;
       const goalCamY = isGliding ? 1.72 : 1.38;
@@ -864,9 +1092,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
       camera.position.set(0, s.camY, s.camZ);
       camera.lookAt(0, goalLookY, 0);
 
-      // -------------------------------------------------------------------
-      // B. DRAGGED BY USER (plush toy dangling!)
-      // -------------------------------------------------------------------
+      // B. DRAGGED BY USER
       if (s.dragging) {
         s.dragTilt *= Math.pow(0.08, dt);
         s.rotY = lerpAngle(s.rotY, 0, Math.min(1, dt * 12));
@@ -874,18 +1100,15 @@ export default function MascotWalker3D({ phase = "idle" }) {
         rig.root.scale.set(0.98, 1.04, 0.98);
         rig.updateAnimation(elapsed, "drag", 0, 0, { dragTilt: s.dragTilt });
       }
-      // -------------------------------------------------------------------
-      // C. FREE-FALL & THROW PHYSICS (gravity, wall bounces, card collisions & umbrella glide!)
-      // -------------------------------------------------------------------
+      // C. FREE-FALL & THROW PHYSICS (lands on ANY button, chip, input, card or line!)
       else if (s.falling) {
         const prevY = s.y;
         s.fallTime += dt;
 
-        // Open cute 3D pastel umbrella automatically after falling fast/far!
         if (!s.usedUmbrella && s.vy > 300 && s.fallTime > 0.24) {
           s.usedUmbrella = true;
           s.mode = "glide";
-          flashBubble("Weee~ pakai payung! ☂️", "normal", 2200);
+          flashBubble(pickLine("umbrella"), "normal", 2400);
         }
 
         const gravity = s.usedUmbrella ? 340 : 1550;
@@ -894,13 +1117,12 @@ export default function MascotWalker3D({ phase = "idle" }) {
         s.vx *= Math.pow(s.usedUmbrella ? 0.35 : 0.72, dt);
 
         if (s.usedUmbrella) {
-          s.x += Math.sin(elapsed * 4.2) * 32 * dt; // Gentle drifting parasol sway!
+          s.x += Math.sin(elapsed * 4.2) * 32 * dt;
         }
 
         s.x += s.vx * dt;
         s.y += s.vy * dt;
 
-        // Bounce cleanly off viewport left & right walls!
         const minWall = 44;
         const maxWall = Math.max(80, window.innerWidth - 44);
         if (s.x < minWall) {
@@ -913,22 +1135,21 @@ export default function MascotWalker3D({ phase = "idle" }) {
           s.squash = 0.14;
         }
 
-        // Check platform collision when moving downward!
         let landed = false;
         if (s.vy >= 0) {
           const platforms = getAllPlatforms();
           for (const plat of platforms) {
-            if (s.x >= plat.left + 8 && s.x <= plat.right - 8) {
-              if (prevY <= plat.y + 12 && s.y >= plat.y) {
+            if (s.x >= plat.left + 6 && s.x <= plat.right - 6) {
+              if (prevY <= plat.y + 14 && s.y >= plat.y) {
                 const impactSpeed = s.vy;
                 const dropHeight = s.y - s.fallStartY;
                 s.y = plat.y;
                 s.platformEl = plat.el;
+                s.platformKind = plat.kind;
                 s.stopIdx = plat.stopIdx;
                 s.lastCheckStop = plat.stopIdx;
                 setUiStopIdx(plat.stopIdx);
 
-                // Soft playful micro-bounce if dropped hard without umbrella!
                 if (!s.usedUmbrella && impactSpeed > 520) {
                   s.vy = -impactSpeed * 0.28;
                   s.vx *= 0.65;
@@ -943,13 +1164,19 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
                   const isDizzy = recordFallAndCheckDizzy(dropHeight > 140 || impactSpeed > 440);
                   if (!isDizzy) {
-                    s.mode = STOPS[plat.stopIdx]?.idleBehavior || "wave";
-                    s.modeTimer = 2.6;
+                    // Sit comfortably on small buttons/chips, otherwise calm sit/idle!
+                    const isSmallProp =
+                      plat.kind === "button" || plat.kind === "preset" || plat.kind === "chip" || plat.kind === "input";
+                    s.mode = isSmallProp ? "sit" : Math.random() < 0.5 ? "sit" : "idle";
+                    s.lastCalmMode = s.mode;
+                    s.modeTimer = 4.6 + Math.random() * 2.5;
                     s.targetRotY = 0;
-                    const msg = s.usedUmbrella
-                      ? "Uff, untung ada payung! ☂️"
-                      : LAND_LINES[Math.floor(Math.random() * 2)];
-                    flashBubble(msg, "normal", 2600);
+                    const lineKey = s.usedUmbrella
+                      ? "umbrella"
+                      : impactSpeed > 460
+                        ? "hardLand"
+                        : plat.kind || "softLand";
+                    flashBubble(pickLine(lineKey), "normal", 3400);
                   }
                 }
                 landed = true;
@@ -960,14 +1187,15 @@ export default function MascotWalker3D({ phase = "idle" }) {
         }
 
         if (!landed) {
-          const bottomClamp = document.documentElement.scrollHeight - 36;
+          const bottomClamp = document.documentElement.scrollHeight - 28;
           if (s.y > bottomClamp) {
             s.y = bottomClamp;
             s.falling = false;
             s.vy = 0;
             s.vx = 0;
             s.squash = 0.22;
-            s.mode = "wave";
+            s.mode = "sit";
+            flashBubble(pickLine("footer"), "normal", 3000);
           } else {
             s.mode = s.usedUmbrella ? "glide" : "drag";
           }
@@ -981,9 +1209,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
         rig.root.scale.set(sx, sy, sx);
         rig.updateAnimation(elapsed, s.mode, 0, 0, { dragTilt: flyTilt });
       }
-      // -------------------------------------------------------------------
       // D. PARABOLIC SCROLL STAIR-JUMP (with umbrella on tall drops!)
-      // -------------------------------------------------------------------
       else if (s.jumping) {
         const ledge = getActiveLedge();
         s.jumpT += dt / s.jumpDur;
@@ -1003,11 +1229,11 @@ export default function MascotWalker3D({ phase = "idle" }) {
             } else if (s.peekTimer > 0) {
               s.mode = "peek";
             } else {
-              s.mode = STOPS[s.stopIdx]?.idleBehavior || "wave";
-              if (s.mode === "walk") {
-                s.targetX = ledge.minX + Math.random() * (ledge.maxX - ledge.minX);
-              }
-              s.modeTimer = 2.4 + Math.random() * 1.6;
+              // Calm resting sit/idle on arrival — NO waving spam!
+              const landingPose = Math.random() < 0.55 ? "sit" : "idle";
+              s.mode = landingPose;
+              s.lastCalmMode = landingPose;
+              s.modeTimer = 4.5 + Math.random() * 2.5;
             }
           }
           s.usedUmbrella = false;
@@ -1035,9 +1261,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
         rig.root.scale.set(sx, sy, sx);
         rig.updateAnimation(elapsed, s.mode, 0, 0);
       }
-      // -------------------------------------------------------------------
-      // E. WALKING / SITTING / WAVING / PEEKING / DIZZY ON CURRENT LEDGE
-      // -------------------------------------------------------------------
+      // E. CALM RESTING, SITTING, WALKING, SLEEPING & DIVERSE EXPRESSIVE ACTIONS
       else {
         const ledge = getActiveLedge();
         s.y += (ledge.y - s.y) * Math.min(1, dt * 10);
@@ -1050,9 +1274,9 @@ export default function MascotWalker3D({ phase = "idle" }) {
           s.mode = "dizzy";
           s.targetRotY = Math.sin(elapsed * 3.2) * 0.25;
           if (s.dizzyTimer <= 0) {
-            s.mode = STOPS[s.stopIdx]?.idleBehavior || "wave";
-            s.modeTimer = 2.2;
-            flashBubble("Huff... sudah enakan~", "normal", 2800);
+            s.mode = "idle";
+            s.modeTimer = 3.2;
+            flashBubble(pickLine("dizzyRecover"), "normal", 2800);
           }
         } else if (s.peekTimer > 0) {
           s.peekTimer -= dt;
@@ -1063,16 +1287,12 @@ export default function MascotWalker3D({ phase = "idle" }) {
           s.targetRotY = Math.sin(elapsed * 2) * 0.2;
         } else if (s.mode === "walk") {
           const dx = s.targetX - s.x;
-          const speed = window.innerWidth < 640 ? 52 : 76;
+          const speed = window.innerWidth < 640 ? 48 : 68;
           if (Math.abs(dx) < 6) {
             s.x = s.targetX;
-            s.mode =
-              STOPS[s.stopIdx]?.idleBehavior === "think"
-                ? "think"
-                : Math.random() > 0.5
-                  ? "wave"
-                  : "sit";
-            s.modeTimer = 2.6 + Math.random() * 1.8;
+            s.mode = Math.random() < 0.5 ? "sit" : "idle";
+            s.lastCalmMode = s.mode;
+            s.modeTimer = 4.6 + Math.random() * 2.5;
             s.targetRotY = 0;
           } else {
             const dir = Math.sign(dx);
@@ -1082,17 +1302,13 @@ export default function MascotWalker3D({ phase = "idle" }) {
         } else {
           s.modeTimer -= dt;
           if (s.modeTimer <= 0) {
-            if (ledge.maxX - ledge.minX > 48 && Math.random() < 0.65) {
-              s.mode = "walk";
+            pickNextCalmAction(ledge.width || ledge.maxX - ledge.minX);
+            if (s.mode === "walk") {
+              const span = ledge.maxX - ledge.minX;
               const goRight = s.x < (ledge.minX + ledge.maxX) / 2;
               s.targetX = goRight
-                ? ledge.minX + (ledge.maxX - ledge.minX) * (0.55 + Math.random() * 0.4)
-                : ledge.minX + (ledge.maxX - ledge.minX) * (0.05 + Math.random() * 0.4);
-            } else {
-              const pick = STOPS[s.stopIdx]?.idleBehavior;
-              s.mode = pick === "think" ? "think" : Math.random() < 0.45 ? "sit" : "wave";
-              s.modeTimer = 2.6 + Math.random() * 2.0;
-              s.targetRotY = (Math.random() - 0.5) * 0.22;
+                ? ledge.minX + span * (0.55 + Math.random() * 0.4)
+                : ledge.minX + span * (0.05 + Math.random() * 0.4);
             }
           }
         }
@@ -1110,27 +1326,23 @@ export default function MascotWalker3D({ phase = "idle" }) {
         const sx = 1 + s.squash * 0.65;
         rig.root.scale.set(sx, sy, sx);
 
-        const heartAmt =
-          s.mode === "cheer" || s.mode === "wave" || phaseRef.current === "paid" ? 1 : 0;
+        const heartAmt = s.mode === "cheer" || s.mode === "wink" || s.mode === "shy" || s.mode === "wave" ? 1 : 0;
         rig.updateAnimation(elapsed, s.mode, s.blinkActive > 0 ? 1 : 0, heartAmt, {
           lookYaw: s.lookYaw,
           lookPitch: s.lookPitch
         });
       }
 
-      // Decay squash spring
       if (s.squash > 0.002) {
         s.squash *= Math.pow(0.02, dt);
       } else {
         s.squash = 0;
       }
 
-      // Position wrapper smoothly in document space
       const half = renderer.domElement.clientWidth / 2;
-      const footOffset = s.mode === "sit" ? 14 : 6;
+      const footOffset = s.mode === "sit" || s.mode === "sleep" ? 14 : 6;
       walker.style.transform = `translate3d(${Math.round(s.x - half)}px, ${Math.round(s.y - renderer.domElement.clientHeight + footOffset)}px, 0)`;
 
-      // Keep speech bubble facing cleanly inward (and clamped on mobile)
       const vw = window.innerWidth;
       const side = s.x > vw * 0.52 ? "left" : "right";
       if (bubbleRef.current) {
@@ -1149,11 +1361,6 @@ export default function MascotWalker3D({ phase = "idle" }) {
 
       renderer.render(scene, camera);
     }
-
-    setTimeout(() => {
-      s.squash = 0.18;
-      spawnBurst("heart", 5, s.x, s.y);
-    }, 350);
 
     rafId = requestAnimationFrame(tick);
 
@@ -1275,7 +1482,7 @@ export default function MascotWalker3D({ phase = "idle" }) {
               handleNextStep(e);
             }
           }}
-          aria-label="Maskot 3D Kadokun — bisa diseret, dilempar, atau diklik untuk bermain!"
+          aria-label="Maskot 3D Kadokun — bisa diseret, ditaruh di tombol mana aja, atau diajak main!"
         >
           <div ref={canvasHostRef} className="kd-walker-canvas" />
           <span className="kd-walker-shadow" aria-hidden="true" />
