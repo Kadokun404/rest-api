@@ -1,504 +1,300 @@
 /* ==========================================================================
-   3D MASCOT FIGURES, PERCHED PANEL GUIDES & STAIR-STEPPING COMPANION
+   LIVE WALKING 3D MASCOT STAGE, LEDGE RUNWAYS, BUBBLE & PARTICLES
    ========================================================================== */
 
-/* Hero floating 3D transparent figurine with soft floor contact shadow */
-.kd-hero-stage {
+.kd-page {
   position: relative;
+}
+
+/* Reserved hero right-stage landing pad for the living 3D mascot */
+.kd-hero-anchor {
+  position: relative;
+  width: 240px;
+  height: 272px;
+  margin: 12px auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  perspective: 900px;
-}
-
-.kd-hero-stage .kd-mascot-bubble {
-  margin-bottom: 6px;
-}
-
-.kd-hero-stage .kd-mascot-bubble::after {
-  right: 50%;
-  transform: translateX(50%) rotate(45deg);
+  justify-content: flex-end;
 }
 
 @media (min-width: 780px) {
-  .kd-hero-stage { align-items: center; justify-self: end; }
+  .kd-hero-anchor {
+    width: 260px;
+    height: 196px;
+    margin: 0 0 0 auto;
+  }
 }
 
-.kd-hero-3d-btn {
+.kd-hero-pad {
+  width: 146px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px dashed var(--divider);
+  background: var(--accent-soft);
+  opacity: 0.72;
+}
+
+/* Give panels generous top breathing room & scroll margins so sticky header never clips the 3D walker or bubble */
+#bayar {
+  scroll-margin-top: 300px;
+}
+
+.kd-section {
+  scroll-margin-top: 112px;
+  padding-top: 8px;
+}
+
+@media (min-width: 640px) {
+  #bayar {
+    scroll-margin-top: 218px;
+  }
+
+  .kd-section {
+    scroll-margin-top: 120px;
+  }
+}
+
+.kd-ledge-space {
+  margin-top: 72px;
+}
+
+@media (max-width: 640px) {
+  .kd-ledge-space {
+    margin-top: 58px;
+  }
+}
+
+/* Particle layer (document coordinates, bursts on jump landing & click) */
+.kd-w-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 44;
+  overflow: hidden;
+}
+
+.kd-w-particle {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1.5px solid var(--border);
+  transform: translate(-50%, -50%);
+  animation: kd-w-pop 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.kd-w-particle.is-heart {
+  width: auto;
+  height: auto;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+@keyframes kd-w-pop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.15);
+  }
+}
+
+/* The living 3D mascot wrapper positioned in document space with GPU transform */
+.kd-walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 38;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.kd-walker-hit {
   position: relative;
   background: none;
   border: none;
   padding: 0;
+  margin: 0;
   cursor: pointer;
+  pointer-events: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  transform-style: preserve-3d;
-  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  touch-action: manipulation;
 }
 
-.kd-hero-3d-img {
-  width: 248px;
-  max-width: 78vw;
-  height: auto;
+.kd-walker-hit:focus-visible {
+  outline: 2.5px dashed var(--accent);
+  outline-offset: 2px;
+  border-radius: 16px;
+}
+
+.kd-walker-canvas {
   display: block;
-  filter: drop-shadow(0 18px 22px rgba(25, 22, 21, 0.22));
-  animation: kd-float-3d 3.6s ease-in-out infinite;
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-html.dark .kd-hero-3d-img {
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.62));
-}
-
-.kd-hero-3d-btn.is-hopping .kd-hero-3d-img {
-  animation: kd-hop-3d 0.55s cubic-bezier(0.22, 1.45, 0.36, 1);
-}
-
-.kd-floor-shadow {
   width: 148px;
-  height: 18px;
-  margin-top: -10px;
+  height: 148px;
+  filter: drop-shadow(0 6px 10px rgba(25, 22, 21, 0.16));
+}
+
+html.dark .kd-walker-canvas {
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+}
+
+@media (max-width: 639px) {
+  .kd-walker-canvas {
+    width: 118px;
+    height: 118px;
+  }
+}
+
+.kd-walker-shadow {
+  position: absolute;
+  bottom: 10px;
+  width: 66px;
+  height: 12px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(25, 22, 21, 0.24) 0%, rgba(25, 22, 21, 0) 70%);
-  animation: kd-shadow-breathe 3.6s ease-in-out infinite;
-}
-
-html.dark .kd-floor-shadow {
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
-}
-
-@keyframes kd-float-3d {
-  0%, 100% { transform: translateY(0) rotateZ(0deg); }
-  50% { transform: translateY(-9px) rotateZ(1deg); }
-}
-
-@keyframes kd-shadow-breathe {
-  0%, 100% { transform: scaleX(1); opacity: 0.9; }
-  50% { transform: scaleX(0.84); opacity: 0.55; }
-}
-
-@keyframes kd-hop-3d {
-  0% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-22px) rotateZ(-4deg) scale(1.04); }
-  75% { transform: translateY(2px) scale(0.98, 1.02); }
-  100% { transform: translateY(0) scale(1); }
-}
-
-/* Checkout Panel Perched Sitting Mascot (looks like she's sitting on the card edge!) */
-.kd-checkout-perch {
-  position: relative;
-}
-
-.kd-perch-pay {
-  display: none;
-}
-
-@media (min-width: 780px) {
-  .kd-perch-pay {
-    display: flex;
-    align-items: flex-end;
-    gap: 10px;
-    position: absolute;
-    top: -94px;
-    right: 28px;
-    z-index: 5;
-    pointer-events: none;
-  }
-
-  .kd-perch-pay img {
-    width: 108px;
-    height: auto;
-    display: block;
-    filter: drop-shadow(0 10px 14px rgba(25, 22, 21, 0.22));
-    animation: kd-sit-sway 4s ease-in-out infinite;
-  }
-
-  html.dark .kd-perch-pay img {
-    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
-  }
-
-  .kd-perch-bubble {
-    margin-bottom: 58px;
-    background: var(--surface);
-    color: var(--text);
-    border: 2px solid var(--border);
-    border-radius: 14px;
-    padding: 6px 12px;
-    font-family: var(--font-head);
-    font-size: 13px;
-    font-weight: 700;
-    box-shadow: 2.5px 2.5px 0 var(--shadow-color);
-    white-space: nowrap;
-  }
-}
-
-@keyframes kd-sit-sway {
-  0%, 100% { transform: rotate(0deg) translateY(0); }
-  50% { transform: rotate(-2deg) translateY(-3px); }
-}
-
-/* Unique 3D figurines standing beside each section header */
-.kd-sec-mascot-3d {
-  width: 92px;
-  height: 92px;
-  object-fit: contain;
-  flex: none;
-  filter: drop-shadow(0 10px 14px rgba(25, 22, 21, 0.2));
-  transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1);
-  animation: kd-idle-bob 4.2s ease-in-out infinite;
-}
-
-.kd-sec-mascot-3d:hover {
-  transform: translateY(-6px) rotate(-5deg) scale(1.08);
-}
-
-html.dark .kd-sec-mascot-3d {
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
-}
-
-@keyframes kd-idle-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
-}
-
-/* 3D stair connector line visually uniting the panels like gentle steps */
-.kd-stair-connector {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-}
-
-.kd-stair-connector i {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  border: 2px solid var(--border);
-  background: var(--accent-soft);
-  display: inline-block;
-}
-
-/* Celebratory Paid 3D cutout */
-.kd-paid-3d {
-  width: 164px;
-  height: 164px;
-  object-fit: contain;
-  filter: drop-shadow(0 14px 18px rgba(25, 22, 21, 0.22));
-  animation: kd-cheer 1.8s ease-in-out infinite;
-}
-
-html.dark .kd-paid-3d {
-  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.6));
-}
-
-@keyframes kd-cheer {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-10px) scale(1.04); }
-}
-
-/* Extra top margin on checkout panel on desktop so sitting mascot has generous air */
-@media (min-width: 780px) {
-  .kd-checkout-perch {
-    margin-top: 46px;
-  }
-}
-
-/* ==========================================================================
-   FLOATING 3D STAIR-STEPPING SCROLL GUIDE (bottom-right companion)
-   ========================================================================== */
-.kd-guide {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 55;
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
+  background: radial-gradient(ellipse at center, rgba(25, 22, 21, 0.28) 0%, transparent 72%);
   pointer-events: none;
 }
 
-@media (max-width: 840px) {
-  .kd-guide {
-    right: 10px;
-    bottom: 10px;
-    gap: 4px;
+html.dark .kd-walker-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.62) 0%, transparent 72%);
+}
+
+@media (max-width: 639px) {
+  .kd-walker-shadow {
+    bottom: 8px;
+    width: 52px;
+    height: 10px;
   }
 }
 
-.kd-guide-card {
+/* Floating contextual speech bubble attached to the live walking mascot */
+.kd-walker-bubble {
+  position: absolute;
+  bottom: 34px;
+  width: 214px;
   pointer-events: auto;
-  width: 224px;
   background: var(--surface);
+  color: var(--text);
   border: 2.5px solid var(--border);
   border-radius: 16px;
-  box-shadow: 4px 4px 0 var(--shadow-color);
-  padding: 10px 12px;
+  box-shadow: 3px 3px 0 var(--shadow-color);
+  padding: 9px 11px;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  gap: 5px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, left 0.22s ease, right 0.22s ease;
+  animation: kd-bubble-in 0.22s ease;
 }
 
-@media (max-width: 840px) {
-  .kd-guide-card {
-    width: 192px;
-    padding: 8px 10px;
+.kd-walker-bubble[data-side="left"] {
+  right: 126px;
+}
+
+.kd-walker-bubble[data-side="right"] {
+  left: 126px;
+}
+
+@media (max-width: 639px) {
+  .kd-walker-bubble {
+    bottom: 132px;
+    left: 50%;
+    right: auto;
+    width: 204px;
+    padding: 7px 10px;
+    gap: 4px;
+    transform: translateX(calc(-50% + var(--bx-shift, 0px)));
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .kd-walker-bubble[data-side="left"],
+  .kd-walker-bubble[data-side="right"] {
+    left: 50%;
+    right: auto;
   }
 }
 
-.kd-guide-top {
+.kd-wb-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-}
-
-.kd-guide-step-lbl {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
-.kd-guide-close {
-  width: 22px;
-  height: 22px;
-  border-radius: 7px;
+.kd-wb-x {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
   border: 1.5px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1;
   display: grid;
   place-items: center;
   padding: 0;
 }
 
-.kd-guide-close:hover {
+.kd-wb-x:hover {
   background: var(--accent-soft);
 }
 
-.kd-guide-msg {
+.kd-wb-text {
   margin: 0;
   font-family: var(--font-head);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  line-height: 1.32;
+  line-height: 1.3;
   color: var(--text);
-  animation: kd-bubble-in 0.22s ease;
 }
 
-.kd-guide-stairs {
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  padding: 2px 0 4px;
-}
-
-.kd-stair-dot {
-  width: 18px;
-  height: 8px;
-  border-radius: 4px;
-  border: 1.5px solid var(--border);
-  background: var(--surface-2);
-  padding: 0;
-  transition: transform 0.16s ease, background-color 0.2s ease, width 0.2s ease;
-}
-
-.kd-stair-dot.is-passed {
-  background: var(--accent-soft);
-}
-
-.kd-stair-dot.is-active {
-  background: var(--accent);
-  width: 26px;
-  transform: translateY(-2px);
-}
-
-.kd-guide-next {
+.kd-wb-next {
   align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 9px;
-  border: 2px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
   background: var(--solid);
   color: var(--on-solid);
   font-family: var(--font-head);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
-  box-shadow: 2px 2px 0 var(--shadow-color);
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  box-shadow: 1.5px 1.5px 0 var(--shadow-color);
+  transition: transform 0.12s ease;
 }
 
-.kd-guide-next:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 var(--shadow-color);
+.kd-wb-next:hover {
+  transform: translateY(-1px);
 }
 
-.kd-guide-progress {
-  height: 4px;
-  border-radius: 999px;
-  background: var(--surface-2);
-  overflow: hidden;
-}
-
-.kd-guide-progress span {
-  display: block;
-  height: 100%;
-  background: var(--accent);
-  border-radius: 999px;
-  transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.kd-guide-sprite {
-  pointer-events: auto;
-  position: relative;
-  background: none;
-  border: none;
-  padding: 0;
-  width: 92px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  cursor: pointer;
-  flex: none;
-  perspective: 600px;
-}
-
-@media (max-width: 840px) {
-  .kd-guide-sprite { width: 68px; }
-}
-
-.kd-guide-sprite img {
-  width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 10px 14px rgba(25, 22, 21, 0.28));
-  animation: kd-guide-walk 3.2s ease-in-out infinite;
-  transition: transform 0.25s cubic-bezier(0.22, 1.4, 0.36, 1);
-}
-
-html.dark .kd-guide-sprite img {
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.72));
-}
-
-.kd-guide-sprite:hover img {
-  transform: scale(1.08) translateY(-4px);
-}
-
-.kd-guide-sprite.is-hopping img {
-  animation: kd-hop-3d 0.52s cubic-bezier(0.22, 1.45, 0.36, 1);
-}
-
-.kd-guide-shadow {
-  width: 62%;
-  height: 10px;
-  margin-top: -6px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(25, 22, 21, 0.3) 0%, transparent 72%);
-}
-
-html.dark .kd-guide-shadow {
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, transparent 72%);
-}
-
-@keyframes kd-guide-walk {
-  0%, 100% { transform: translateY(0) rotateZ(0deg); }
-  25% { transform: translateY(-5px) rotateZ(-2.5deg); }
-  50% { transform: translateY(0) rotateZ(0deg); }
-  75% { transform: translateY(-5px) rotateZ(2.5deg); }
-}
-
-.kd-guide-fab {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 55;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 14px 5px 6px;
-  border-radius: 999px;
-  border: 2.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 3px 3px 0 var(--shadow-color);
-  cursor: pointer;
-  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background-color 0.2s ease;
-}
-
-.kd-guide-fab:hover {
-  background: var(--accent-soft);
-  transform: translateY(-3px);
-  box-shadow: 4px 5px 0 var(--shadow-color);
-}
-
-.kd-guide-fab img {
-  width: 44px;
-  height: 44px;
+/* Celebratory PNG inside paid receipt card */
+.kd-paid-3d {
+  width: 148px;
+  height: 148px;
   object-fit: contain;
-  margin-top: -12px;
-  filter: drop-shadow(0 4px 6px rgba(25, 22, 21, 0.22));
+  filter: drop-shadow(0 12px 16px rgba(25, 22, 21, 0.2));
 }
 
-.kd-guide-fab.is-hopping img {
-  animation: kd-hop-3d 0.48s cubic-bezier(0.22, 1.45, 0.36, 1);
+html.dark .kd-paid-3d {
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.58));
 }
 
-.kd-guide-fab-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  line-height: 1.1;
-}
-
-.kd-guide-fab-meta small {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.kd-guide-fab-meta strong {
-  font-family: var(--font-head);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-@media (min-width: 841px) {
-  .kd-footer-inner {
-    padding-right: 190px;
-  }
-}
-
-@media (min-width: 1480px) {
-  .kd-footer-inner {
-    padding-right: 24px;
-  }
-}
-
-@media (max-width: 840px) {
-  .kd-footer-inner {
-    padding-bottom: 84px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kd-hero-3d-img,
-  .kd-floor-shadow,
-  .kd-perch-pay img,
-  .kd-sec-mascot-3d,
-  .kd-paid-3d,
-  .kd-guide-sprite img {
-    animation: none !important;
-  }
+/* Extra bottom spacing above footer so FAQ walker never clips */
+.kd-footer {
+  position: relative;
+  z-index: 2;
 }

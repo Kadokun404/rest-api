@@ -31,6 +31,7 @@
     "qrcode.react": "^4.2.0",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
+    "three": "^0.188.0",
     "yt-search": "^2.13.1"
   },
   "optionalDependencies": {
