@@ -44,9 +44,11 @@ export const metadata = {
     url: SITE.url,
     images: [
       {
-        url: "/og-image.png?v=4",
+        url: "/og-preview.jpg",
+        secureUrl: "https://kadokunn.com/og-preview.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Kadokun — Bayar QRIS, sekali scan."
       }
     ]
@@ -56,7 +58,7 @@ export const metadata = {
     title: TITLE,
     description:
       "Bayar lewat QRIS sekali scan. GoPay, DANA, OVO, ShopeePay, atau m-banking apa pun — terverifikasi otomatis.",
-    images: ["/og-image.png?v=4"]
+    images: ["/og-preview.jpg"]
   }
 };
 
