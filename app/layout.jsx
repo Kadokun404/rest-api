@@ -1,29 +1,7 @@
-import { Baloo_2, Nunito, JetBrains_Mono } from "next/font/google";
 import "@/styles/globals.css";
 import "@/styles/kadokun.css";
 import { ToastProvider } from "@/components/Toast";
 import { SITE, THEME_STORAGE } from "@/lib/site";
-
-const baloo = Baloo_2({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
-  variable: "--font-display",
-  display: "swap"
-});
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-body",
-  display: "swap"
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-mono-code",
-  display: "swap"
-});
 
 const TITLE = "Kadokun — Bayar lewat QRIS";
 
@@ -96,12 +74,14 @@ const themeBootScript = `(function(){try{var s=localStorage.getItem(${JSON.strin
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="id"
-      className={`${baloo.variable} ${nunito.variable} ${jetbrains.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="id" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
       <body>
