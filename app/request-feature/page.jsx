@@ -1,5 +1,5 @@
 import RequestFeatureForm from "@/components/RequestFeatureForm";
-import { KasaSubBar } from "@/components/KasaMark";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export const metadata = {
   title: "Request Fitur",
@@ -10,35 +10,32 @@ export const metadata = {
 
 export default function RequestFeaturePage() {
   return (
-    <div className="kasa-shell">
-      <div className="kasa-paper-grain" aria-hidden="true" />
-      <KasaSubBar section="DISPATCH // REQUEST FITUR" />
-      <main className="container fade-in" style={{ paddingBottom: 64 }}>
-        <div className="page-head" style={{ paddingTop: 24 }}>
-          <span
+    <div className="kd-page">
+      <SiteHeader />
+      <main className="kd-main" style={{ gap: 24 }}>
+        <div style={{ maxWidth: 680 }}>
+          <span className="kd-tag is-rose" style={{ marginBottom: 10 }}>
+            Request Fitur
+          </span>
+          <h1
             style={{
-              display: "inline-block",
-              padding: "3px 10px",
-              background: "#d4ff00",
-              border: "2.5px solid #111110",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              fontWeight: 700,
-              letterSpacing: "0.06em",
-              marginBottom: 10
+              margin: "0 0 8px",
+              fontSize: "clamp(30px, 5vw, 42px)",
+              fontWeight: 800,
+              lineHeight: 1.08
             }}
           >
-            TELEGRAM DIRECT DISPATCH
-          </span>
-          <h1 style={{ fontWeight: 800, letterSpacing: "-0.04em" }}>Request Fitur Baru</h1>
-          <p>
-            Punya ide fitur untuk bot WhatsApp atau ekosistem kadokunn.com? Tulis detailnya di formulir ini — langsung masuk instan ke Telegram Kadokun.
+            Punya ide fitur baru?
+          </h1>
+          <p className="muted" style={{ margin: 0 }}>
+            Kirim saran atau ide fitur untuk bot WhatsApp atau kadokunn.com — langsung diteruskan otomatis ke Telegram Kadokun.
           </p>
         </div>
-        <section className="section section-last" style={{ maxWidth: 680 }}>
+        <div style={{ maxWidth: 680 }}>
           <RequestFeatureForm />
-        </section>
+        </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

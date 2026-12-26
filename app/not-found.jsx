@@ -1,60 +1,47 @@
 import Link from "next/link";
-import { KasaSubBar } from "@/components/KasaMark";
+import { SiteFooter, SiteHeader } from "@/components/SiteChrome";
 
 export default function NotFound() {
   return (
-    <div className="kasa-shell">
-      <div className="kasa-paper-grain" aria-hidden="true" />
-      <KasaSubBar section="ERROR // 404" />
-      <main className="container" style={{ padding: "56px var(--gutter) 80px" }}>
+    <div className="kd-page">
+      <SiteHeader />
+      <main className="kd-main" style={{ justifyContent: "center" }}>
         <div
-          className="card"
+          className="kd-panel"
           style={{
-            maxWidth: 620,
-            margin: "0 auto",
+            maxWidth: 520,
+            margin: "24px auto",
             padding: "36px 28px",
-            boxShadow: "8px 8px 0 #111110"
+            textAlign: "center",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 14
           }}
         >
-          <span
+          <img
+            src="/mascot-avatar.jpg"
+            alt="Kadokun bingung"
             style={{
-              display: "inline-block",
-              padding: "4px 10px",
-              border: "2.5px solid #111110",
-              background: "#ff3b1f",
-              color: "#fcfbf7",
-              fontFamily: "var(--font-mono)",
-              fontSize: 12,
-              fontWeight: 700,
-              marginBottom: 14
+              width: 84,
+              height: 84,
+              borderRadius: 22,
+              border: "2.5px solid var(--border)",
+              boxShadow: "3px 3px 0 var(--shadow-color)",
+              objectFit: "cover"
             }}
-          >
-            ERR-404 // SLIP TIDAK DITEMUKAN
-          </span>
-          <h1
-            style={{
-              margin: "0 0 12px",
-              fontSize: "clamp(42px, 9vw, 68px)",
-              fontWeight: 800,
-              letterSpacing: "-0.05em",
-              lineHeight: 0.95
-            }}
-          >
-            HALAMAN KOSONG.
-          </h1>
-          <p className="muted" style={{ margin: "0 0 24px", fontSize: 15 }}>
-            Alamat yang kamu buka tidak tersedia di <strong>kadokunn.com</strong>. Kembali ke terminal kasir QRIS utama.
+          />
+          <span className="kd-tag is-mono is-rose">404</span>
+          <h1 style={{ margin: 0, fontSize: 32, fontWeight: 800 }}>Halaman tidak ditemukan</h1>
+          <p className="muted" style={{ margin: 0 }}>
+            Alamat yang kamu buka tidak tersedia di kadokunn.com.
           </p>
-          <div className="row">
-            <Link href="/" className="btn btn-primary">
-              ← Ke Terminal QRIS
-            </Link>
-            <Link href="/request-feature" className="btn">
-              Request Fitur
-            </Link>
-          </div>
+          <Link href="/" className="btn btn-primary" style={{ marginTop: 4 }}>
+            Kembali ke beranda
+          </Link>
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

@@ -190,28 +190,28 @@ export default function RequestFeatureForm() {
           style={{
             marginTop: 16,
             padding: "12px 14px",
-            background: "#f3efe6",
-            border: "2px dashed #111110",
-            fontSize: 12.5,
-            color: "#3a3832",
-            fontFamily: "var(--font-mono)"
+            background: "var(--surface-2)",
+            border: "2px dashed var(--divider)",
+            borderRadius: "12px",
+            fontSize: 13,
+            color: "var(--muted)"
           }}
         >
-          [INFO] Setiap request yang dikirim langsung diteruskan otomatis ke Telegram Owner Kadokun.
+          Setiap request yang dikirim langsung diteruskan otomatis ke Telegram Owner Kadokun.
         </div>
       </div>
 
       {sentSuccess && (
         <div
           className="card card-pad fade-in"
-          style={{ background: "#d4ff00", border: "3px solid #111110" }}
+          style={{ background: "var(--ok-soft)", borderColor: "var(--ok)" }}
         >
-          <div style={{ fontFamily: "var(--font-mono)", fontWeight: 800, marginBottom: 8 }}>
-            ✓ REQUEST FITUR BERHASIL TERKIRIM
+          <div style={{ fontWeight: 800, color: "var(--ok)", marginBottom: 6 }}>
+            ✓ Request fitur berhasil terkirim
           </div>
-          <p style={{ fontSize: 13.5, color: "#111110", margin: 0 }}>
+          <p style={{ fontSize: 14, color: "var(--text)", margin: 0 }}>
             Terima kasih <strong>{sentSuccess.nama}</strong>! Request fitur{" "}
-            <strong>&quot;{sentSuccess.namaFitur}&quot;</strong> ({sentSuccess.kategori}) sudah diterima di Telegram pukul {sentSuccess.sentAt}.
+            <strong>&quot;{sentSuccess.namaFitur}&quot;</strong> ({sentSuccess.kategori}) sudah diterima pukul {sentSuccess.sentAt}.
           </p>
         </div>
       )}
